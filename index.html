@@ -642,7 +642,7 @@
                   <input id="customer-name" placeholder="Contoh: Nur Aisyah" />
                 </label>
                 <label>
-                  Nombor WhatsApp
+                  Nombor WhatsApp *
                   <input id="customer-phone" placeholder="Contoh: 0123456789" inputmode="tel" />
                 </label>
               </div>
@@ -684,17 +684,17 @@
               </div>
               <label class="proof-upload">
                 <span>1. Pilih bukti bayaran *</span>
-                <input type="file" id="payment-proof" accept="image/*,application/pdf" disabled />
+                <input type="file" id="payment-proof" accept="image/jpeg,image/png,application/pdf" disabled />
                 <strong id="proof-file-name">Tekan untuk pilih gambar atau PDF</strong>
               </label>
               <p class="upload-note">
-                Fail ini dipilih pada peranti anda. Lampirkan fail yang sama apabila WhatsApp dibuka.
+                JPG, PNG atau PDF sahaja, maksimum 5MB. Bukti akan disimpan secara private di Google Drive.
               </p>
               <button type="button" class="button button-primary generate-receipt" id="generate-receipt" disabled>
-                2. Jana resit tempahan
+                2. Hantar bukti &amp; jana resit
               </button>
               <small class="requirement-note" id="requirement-note">
-                Pilih rekaan, warna, isi nama dan pilih bukti bayaran dahulu.
+                Pilih rekaan, warna, isi nama dan nombor WhatsApp, kemudian pilih bukti bayaran.
               </small>
             </div>
           </aside>
@@ -713,7 +713,7 @@
                 <small>Resit tempahan digital</small>
               </div>
             </div>
-            <div class="pending-stamp">MENUNGGU SEMAKAN BAYARAN</div>
+            <div class="pending-stamp">BUKTI DITERIMA · MENUNGGU SEMAKAN</div>
             <dl>
               <div><dt>No. tempahan</dt><dd id="receipt-order-number">—</dd></div>
               <div><dt>Tarikh</dt><dd id="receipt-order-date">—</dd></div>
@@ -728,14 +728,14 @@
               <strong id="receipt-total-new">RM0.00</strong>
             </div>
             <p>
-              Resit ini mengesahkan bukti bayaran telah dipilih. Bayaran dianggap sah selepas transaksi disemak oleh Munir Invite.
+              Resit ini mengesahkan tempahan dan bukti bayaran telah diterima oleh sistem. Bayaran dianggap sah selepas transaksi disemak oleh Munir Invite.
             </p>
           </div>
           <div class="receipt-actions">
             <button type="button" id="copy-new-receipt">Salin ringkasan</button>
             <button type="button" id="print-new-receipt">Cetak / Simpan PDF</button>
             <a href="https://wa.link/1quhl3" target="_blank" rel="noreferrer" id="whatsapp-new-receipt">
-              Buka WhatsApp &amp; lampirkan bukti
+              Buka WhatsApp &amp; hantar no. tempahan
             </a>
           </div>
         </div>

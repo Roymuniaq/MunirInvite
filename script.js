@@ -4,6 +4,16 @@ const packageDetails = {
   Custom: { title: "Rekaan Custom", price: 149 },
 };
 
+// Selepas Apps Script diterbitkan sebagai Web App, tampal URL yang berakhir
+// dengan /exec di sini. Jangan gunakan URL /dev.
+const APPS_SCRIPT_URL = "PASTE_URL_APPS_SCRIPT_DI_SINI";
+const MAX_PROOF_SIZE = 5 * 1024 * 1024;
+const ALLOWED_PROOF_TYPES = [
+  "image/jpeg",
+  "image/png",
+  "application/pdf",
+];
+
 const orderState = {
   packageId: "",
   design: "",
@@ -32,6 +42,7 @@ const generateReceiptButton = document.querySelector("#generate-receipt");
 const requirementNote = document.querySelector("#requirement-note");
 const automaticReceipt = document.querySelector("#auto-receipt");
 let toastTimer;
+let pendingSubmission = null;
 
 function formatMoney(value) {
   return `RM${Number(value || 0).toFixed(2)}`;
@@ -51,7 +62,10 @@ function isReadyForPayment() {
 
 function canGenerateReceipt() {
   return Boolean(
-    isReadyForPayment() && customerName.value.trim() && orderState.proof,
+    isReadyForPayment() &&
+      customerName.value.trim() &&
+      customerPhone.value.trim() &&
+      orderState.proof,
   );
 }
 
@@ -155,7 +169,8 @@ function updateSummary() {
     ? "Imbas QR, kemudian pilih bukti bayaran."
     : "Lengkapkan pakej, rekaan dan warna dahulu.";
 
-  generateReceiptButton.disabled = !canGenerateReceipt();
+  generateReceiptButton.disabled =
+    Boolean(pendingSubmission) || !canGenerateReceipt();
   requirementNote.hidden = canGenerateReceipt();
   updateProgress();
 }
@@ -257,6 +272,178 @@ function getOrderSummary() {
   ].join("\n");
 }
 
+function isAppsScriptConfigured() {
+  return /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(
+    APPS_SCRIPT_URL,
+  );
+}
+
+function isTrustedAppsScriptOrigin(origin) {
+  try {
+    const hostname = new URL(origin).hostname;
+    return (
+      hostname === "script.google.com" ||
+      hostname === "script.googleusercontent.com" ||
+      hostname.endsWith(".googleusercontent.com")
+    );
+  } catch {
+    return false;
+  }
+}
+
+function createRequestToken() {
+  if (window.crypto?.randomUUID) {
+    return window.crypto.randomUUID();
+  }
+
+  return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
+
+function readFileAsBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.addEventListener("load", () => {
+      const result = String(reader.result || "");
+      const commaIndex = result.indexOf(",");
+
+      if (commaIndex === -1) {
+        reject(new Error("Fail bukti bayaran tidak dapat dibaca."));
+        return;
+      }
+
+      resolve(result.slice(commaIndex + 1));
+    });
+
+    reader.addEventListener("error", () => {
+      reject(new Error("Fail bukti bayaran tidak dapat dibaca."));
+    });
+
+    reader.readAsDataURL(file);
+  });
+}
+
+function getUploadFrame() {
+  let frame = document.querySelector("#apps-script-response-frame");
+
+  if (!frame) {
+    frame = document.createElement("iframe");
+    frame.id = "apps-script-response-frame";
+    frame.name = "apps-script-response-frame";
+    frame.title = "Sambungan penghantaran tempahan";
+    frame.hidden = true;
+    document.body.appendChild(frame);
+  }
+
+  return frame;
+}
+
+function appendHiddenField(form, name, value) {
+  const input = document.createElement("input");
+  input.type = "hidden";
+  input.name = name;
+  input.value = String(value ?? "");
+  form.appendChild(input);
+}
+
+function submitToAppsScript(fileBase64, requestToken) {
+  getUploadFrame();
+
+  const form = document.createElement("form");
+  form.method = "POST";
+  form.action = APPS_SCRIPT_URL;
+  form.target = "apps-script-response-frame";
+  form.hidden = true;
+
+  appendHiddenField(form, "requestToken", requestToken);
+  appendHiddenField(form, "packageId", orderState.packageId);
+  appendHiddenField(form, "design", orderState.design);
+  appendHiddenField(form, "color", orderState.color);
+  appendHiddenField(form, "customerName", customerName.value.trim());
+  appendHiddenField(form, "customerPhone", customerPhone.value.trim());
+  appendHiddenField(
+    form,
+    "addonIds",
+    JSON.stringify(orderState.addons.map((addon) => addon.id)),
+  );
+  appendHiddenField(form, "fileName", orderState.proof.name);
+  appendHiddenField(form, "fileType", orderState.proof.type);
+  appendHiddenField(form, "fileBase64", fileBase64);
+  appendHiddenField(form, "website", "");
+
+  document.body.appendChild(form);
+  form.submit();
+  window.setTimeout(() => form.remove(), 2000);
+}
+
+function setSubmissionBusy(isBusy) {
+  generateReceiptButton.disabled = isBusy || !canGenerateReceipt();
+  generateReceiptButton.textContent = isBusy
+    ? "Sedang menghantar bukti..."
+    : "2. Hantar bukti & jana resit";
+}
+
+function displaySavedReceipt(result) {
+  orderState.orderNumber = result.orderNumber;
+  const selectedPackage = packageDetails[orderState.packageId];
+
+  document.querySelector("#receipt-order-number").textContent =
+    result.orderNumber;
+  document.querySelector("#receipt-order-date").textContent =
+    result.orderDate || new Date().toLocaleDateString("ms-MY");
+  document.querySelector("#receipt-customer-name").textContent =
+    customerName.value.trim();
+  document.querySelector("#receipt-package-name").textContent =
+    selectedPackage.title;
+  document.querySelector("#receipt-design-color").textContent =
+    `${orderState.design} · ${orderState.color}`;
+  document.querySelector("#receipt-addons").textContent =
+    orderState.addons.length
+      ? orderState.addons.map((addon) => addon.name).join(", ")
+      : "Tiada";
+  document.querySelector("#receipt-proof").textContent =
+    result.savedFileName || orderState.proof.name;
+  document.querySelector("#receipt-total-new").textContent = formatMoney(
+    result.total,
+  );
+
+  automaticReceipt.hidden = false;
+  window.setTimeout(
+    () =>
+      automaticReceipt.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      }),
+    60,
+  );
+}
+
+window.addEventListener("message", (event) => {
+  if (!isTrustedAppsScriptOrigin(event.origin)) return;
+
+  const result = event.data;
+  if (
+    !result ||
+    result.source !== "munir-invite-appscript" ||
+    !pendingSubmission ||
+    result.requestToken !== pendingSubmission.requestToken
+  ) {
+    return;
+  }
+
+  window.clearTimeout(pendingSubmission.timeoutId);
+  pendingSubmission = null;
+  setSubmissionBusy(false);
+
+  if (!result.success) {
+    showToast(result.message || "Tempahan tidak dapat dihantar.");
+    return;
+  }
+
+  displaySavedReceipt(result);
+  showToast("Bukti bayaran dan tempahan berjaya dihantar.");
+});
+
 document.querySelectorAll("[data-package]").forEach((button) => {
   button.addEventListener("click", () => selectPackage(button.dataset.package, true));
 });
@@ -314,45 +501,61 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
 });
 
 proofInput.addEventListener("change", () => {
-  orderState.proof = proofInput.files?.[0] || null;
+  const selectedFile = proofInput.files?.[0] || null;
+
+  if (
+    selectedFile &&
+    (!ALLOWED_PROOF_TYPES.includes(selectedFile.type) ||
+      selectedFile.size > MAX_PROOF_SIZE)
+  ) {
+    proofInput.value = "";
+    orderState.proof = null;
+    proofFileName.textContent = "Tekan untuk pilih gambar atau PDF";
+    showToast("Gunakan JPG, PNG atau PDF yang tidak melebihi 5MB.");
+    resetGeneratedReceipt();
+    updateSummary();
+    return;
+  }
+
+  orderState.proof = selectedFile;
   proofFileName.textContent =
     orderState.proof?.name || "Tekan untuk pilih gambar atau PDF";
   resetGeneratedReceipt();
   updateSummary();
 });
 
-generateReceiptButton.addEventListener("click", () => {
+generateReceiptButton.addEventListener("click", async () => {
   if (!canGenerateReceipt()) return;
 
-  orderState.orderNumber = `MI-${Date.now().toString().slice(-7)}`;
-  const selectedPackage = packageDetails[orderState.packageId];
-  document.querySelector("#receipt-order-number").textContent =
-    orderState.orderNumber;
-  document.querySelector("#receipt-order-date").textContent =
-    new Date().toLocaleDateString("ms-MY");
-  document.querySelector("#receipt-customer-name").textContent =
-    customerName.value.trim();
-  document.querySelector("#receipt-package-name").textContent =
-    selectedPackage.title;
-  document.querySelector("#receipt-design-color").textContent =
-    `${orderState.design} · ${orderState.color}`;
-  document.querySelector("#receipt-addons").textContent =
-    orderState.addons.length
-      ? orderState.addons.map((addon) => addon.name).join(", ")
-      : "Tiada";
-  document.querySelector("#receipt-proof").textContent = orderState.proof.name;
-  document.querySelector("#receipt-total-new").textContent =
-    formatMoney(getTotal());
+  if (!isAppsScriptConfigured()) {
+    showToast("Masukkan URL Web App Apps Script dalam script.js dahulu.");
+    return;
+  }
 
-  automaticReceipt.hidden = false;
-  window.setTimeout(
-    () =>
-      automaticReceipt.scrollIntoView({
-        behavior: "smooth",
-        block: "center",
-      }),
-    60,
-  );
+  if (!/^[0-9+\-\s()]{8,25}$/.test(customerPhone.value.trim())) {
+    showToast("Masukkan nombor WhatsApp yang sah.");
+    customerPhone.focus();
+    return;
+  }
+
+  setSubmissionBusy(true);
+
+  try {
+    const fileBase64 = await readFileAsBase64(orderState.proof);
+    const requestToken = createRequestToken();
+    const timeoutId = window.setTimeout(() => {
+      pendingSubmission = null;
+      setSubmissionBusy(false);
+      showToast("Penghantaran mengambil masa terlalu lama. Cuba sekali lagi.");
+    }, 90000);
+
+    pendingSubmission = { requestToken, timeoutId };
+    submitToAppsScript(fileBase64, requestToken);
+  } catch (error) {
+    pendingSubmission = null;
+    setSubmissionBusy(false);
+    showToast(error.message || "Bukti bayaran tidak dapat dihantar.");
+  }
 });
 
 document.querySelector("#copy-new-receipt").addEventListener("click", () => {
@@ -368,7 +571,7 @@ document
   .addEventListener("click", () => {
     copyText(
       getOrderSummary(),
-      "Ringkasan disalin — lampirkan bukti dalam WhatsApp",
+      "Ringkasan tempahan disalin",
     );
   });
 
