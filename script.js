@@ -6,7 +6,7 @@ const packageDetails = {
 
 // Selepas Apps Script diterbitkan sebagai Web App, tampal URL yang berakhir
 // dengan /exec di sini. Jangan gunakan URL /dev.
-const APPS_SCRIPT_URL = "PASTE_URL_APPS_SCRIPT_DI_SINI";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxYKQMTR6NPpgBIF4umemCa_qAGrmL3xF7p-Y0ALcFRcLd-J6bQb-zEDpcvJ1O1Rm0/exec";
 const MAX_PROOF_SIZE = 5 * 1024 * 1024;
 const ALLOWED_PROOF_TYPES = [
   "image/jpeg",
