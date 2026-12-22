@@ -5,7 +5,7 @@ window.TETAPAN = {
   /* Nombor WhatsApp format antarabangsa tanpa + atau ruang, cth "60123456789".
      Bila diisi, ringkasan pesanan terus masuk ke ruang mesej WhatsApp.
      Kalau kosong, ringkasan disalin dan pelanggan tampal sendiri. */
-  whatsapp: "",
+  whatsapp: "601129809518",
   waLink: "https://wa.link/1quhl3",
 
   /* Harga dalam RM. Guna null kalau belum tetap — laman akan tulis
