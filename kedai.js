@@ -1,20 +1,34 @@
-/* Bina bahagian koleksi baharu, video dan lagu di laman utama.
+/* Bina koleksi 20 design, harga, video dan lagu di laman utama.
    Mesti dimuatkan sebelum script.js supaya butang pilihan turut dihubungkan. */
 (function () {
   "use strict";
   const $ = (s) => document.querySelector(s), { RM, e, wa, tambah } = window.TROLI, H = window.TETAPAN.harga;
   const harga = (n) => (n == null ? "Sebut harga di WhatsApp" : RM(n));
 
-  document.querySelectorAll("[data-harga]").forEach((x) => (x.textContent = harga(H[x.dataset.harga])));
+  const cari = (laluan) => laluan.split(".").reduce((o, x) => o?.[x], H);
+  document.querySelectorAll("[data-harga]").forEach((x) => (x.textContent = harga(cari(x.dataset.harga))));
+  document.querySelectorAll("[data-nombor]").forEach((x) => (x.textContent = cari(x.dataset.nombor)));
+  document.querySelectorAll("[data-asal]").forEach((x) => { const n = H.kadAsal?.[x.dataset.asal]; x.hidden = !(n > H.kad[x.dataset.asal]); x.textContent = `RM${n}`; });
+  document.querySelectorAll("[data-addon-id]").forEach((x) => (x.dataset.addonPrice = H.tambahan[x.dataset.addonId]));
   document.querySelectorAll("[data-wa]").forEach((x) => (x.onclick = (ev) => { ev.preventDefault(); wa(x.dataset.wa); }));
 
-  /* 15 design baharu */
+  /* koleksi: T01–T05 ada laman demo sendiri, T06–T20 guna enjin kad/ */
+  const demo = "https://roymuniaq.github.io/";
+  const koleksi = [
+    { id: "T01", nama: "Template 1", gaya: "Romantik dan lembut", url: `${demo}kad-kahwin-5/` },
+    { id: "T02", nama: "Template 2", gaya: "Lembut dan elegan", url: `${demo}kad-kahwin-3/` },
+    { id: "T03", nama: "Template 3", gaya: "Klasik dan kemas", url: `${demo}kadjemputankahwin/` },
+    { id: "T04", nama: "Template 4", gaya: "Moden dan segar", url: `${demo}kad-kahwin-2/` },
+    { id: "T05", nama: "Template 5", gaya: "Premium untuk majlis istimewa", url: `${demo}kad-kahwin-4/` },
+    ...MI.designs.map((d) => ({ id: d.id, nama: d.nama, gaya: d.gaya, url: `kad/?d=${d.id}` })),
+  ];
   const nama = (d) => `${d.id} — ${d.nama}`;
-  $("#koleksi-baharu").innerHTML = MI.designs.map((d) => `<article class="kol">
-    <a href="kad/?d=${d.id}" class="kol-imej" aria-label="Lihat demo ${e(d.nama)}"><img src="aset/${d.id}.jpg" alt="Contoh kad ${e(d.nama)}" width="400" height="640" loading="lazy"></a>
-    <h4>${e(d.nama)}</h4><p>${d.id} · ${e(d.gaya)}</p>
-    <div class="kol-aksi"><a href="kad/?d=${d.id}">Lihat demo</a><button type="button" data-selection="${e(nama(d))}" aria-label="Tempah ${e(d.nama)}">Tempah</button></div></article>`).join("");
-  $("#template-designs").insertAdjacentHTML("beforeend", MI.designs.map((d) => `<button type="button" data-order-design="${e(nama(d))}"><img class="mini-kad" src="aset/${d.id}.jpg" alt="" width="60" height="96" loading="lazy"><strong>${e(d.nama)}</strong></button>`).join(""));
+  const pautan = (d) => `href="${d.url}"${d.url.startsWith("http") ? ' target="_blank" rel="noreferrer"' : ""}`;
+  $("#koleksi").innerHTML = koleksi.map((d) => `<article class="kol">
+    <a ${pautan(d)} class="kol-imej" aria-label="Lihat demo ${e(d.nama)}"><img src="aset/${d.id}.jpg" alt="Contoh kad ${e(d.nama)}" width="400" height="640" loading="lazy"></a>
+    <h3>${e(d.nama)}</h3><p>${d.id} · ${e(d.gaya)}</p>
+    <div class="kol-aksi"><a ${pautan(d)}>Lihat demo</a><button type="button" data-selection="${e(nama(d))}" aria-label="Tempah ${e(d.nama)}">Tempah</button></div></article>`).join("");
+  $("#template-designs").innerHTML = koleksi.map((d) => `<button type="button" data-order-design="${e(nama(d))}"><img class="mini-kad" src="aset/${d.id}.jpg" alt="" width="60" height="96" loading="lazy"><strong>${e(d.nama)}</strong></button>`).join("");
 
   /* video */
   $("#senarai-video").innerHTML = MI.videos.map((v) => `<article class="vid">
@@ -53,5 +67,5 @@
   };
 
   /* ?rekaan=T06 dari halaman demo: terus pilih design itu */
-  document.addEventListener("DOMContentLoaded", () => { const d = MI.design(new URLSearchParams(location.search).get("rekaan")); if (d) window.selectDesign(nama(d), true); });
+  document.addEventListener("DOMContentLoaded", () => { const id = new URLSearchParams(location.search).get("rekaan"), d = koleksi.find((x) => x.id === id); if (d) window.selectDesign(nama(d), true); });
 })();

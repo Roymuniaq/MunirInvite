@@ -1,7 +1,8 @@
+// Harga pakej diambil daripada tetapan.js.
 const packageDetails = {
-  Asas: { title: "Template Asas", price: 39 },
-  Lengkap: { title: "Template Lengkap", price: 69 },
-  Custom: { title: "Rekaan Custom", price: 149 },
+  Asas: { title: "Template Asas", price: window.TETAPAN.harga.kad.Asas },
+  Lengkap: { title: "Template Lengkap", price: window.TETAPAN.harga.kad.Lengkap },
+  Custom: { title: "Rekaan Custom", price: window.TETAPAN.harga.kad.Custom },
 };
 
 // Selepas Apps Script diterbitkan sebagai Web App, tampal URL yang berakhir
@@ -405,8 +406,10 @@ function displaySavedReceipt(result) {
       : "Tiada";
   document.querySelector("#receipt-proof").textContent =
     result.savedFileName || orderState.proof.name;
+  // Guna jumlah yang pelanggan nampak dan bayar. result.total dikira daripada
+  // senarai harga dalam Apps Script, yang mungkin belum dikemas kini.
   document.querySelector("#receipt-total-new").textContent = formatMoney(
-    result.total,
+    getTotal(),
   );
 
   automaticReceipt.hidden = false;

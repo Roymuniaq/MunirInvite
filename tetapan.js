@@ -11,10 +11,15 @@ window.TETAPAN = {
   /* Harga dalam RM. Guna null kalau belum tetap — laman akan tulis
      "Sebut harga di WhatsApp" dan tidak minta bayaran lagi. */
   harga: {
-    pdf: 29, // fail PDF sedia cetak (depan + belakang)
-    video: 35, // satu video jemputan 15 saat
-    folderLagu: 15, // muat turun satu folder lagu
-    pendrive: null, // pendrive koleksi lagu, termasuk pos
-    cetak: { 50: null, 100: null, 200: null, 300: null, 500: null }, // cetak + pos, ikut kuantiti
+    // Pakej kad digital. Penting: resit dan Google Sheet guna harga dalam
+    // Apps Script, jadi tukar juga di sana bila angka di bawah berubah.
+    kad: { Asas: 19, Lengkap: 29, Custom: 89 },
+    kadAsal: { Asas: 39, Lengkap: 69, Custom: 149 }, // harga lama yang dipotong; null = jangan papar
+    tambahan: { english: 10, revision: 5, guestbook: 10 },
+    pdf: 15, // fail PDF sedia cetak (depan + belakang)
+    video: 25, // satu video jemputan 15 saat
+    folderLagu: 9, // muat turun satu folder lagu
+    pendrive: 39, // pendrive koleksi lagu, termasuk pos Semenanjung
+    cetak: { 50: 69, 100: 109, 200: 189, 300: 269, 500: 399 }, // cetak + pos Semenanjung, ikut kuantiti
   },
 };

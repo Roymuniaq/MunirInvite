@@ -17,15 +17,12 @@ h4 { margin: 0; }
 .cara-tempah h2 { font-size: 28px; letter-spacing: -.02em; line-height: 1.2; }
 .cara-tempah p { max-width: 560px; margin: 6px 0 0; color: var(--muted); }
 
-.koleksi { margin-top: 74px; }
-.koleksi > h3 { margin: 0; font-family: Georgia, serif; font-size: 36px; font-weight: 500; letter-spacing: -.02em; }
-.koleksi > p { max-width: 560px; margin: 8px 0 28px; color: var(--muted); }
 .koleksi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px 20px; }
 .kol { display: flex; flex-direction: column; }
 .kol-imej { display: block; overflow: hidden; border-radius: 12px; box-shadow: 0 1px 0 rgba(31, 39, 31, .12), 0 12px 28px rgba(31, 39, 31, .13); transition: transform .25s ease; }
 .kol-imej:hover { transform: translateY(-5px); }
 .kol-imej img { width: 100%; height: auto; aspect-ratio: 5 / 8; object-fit: cover; }
-.kol h4, .vid h4 { margin-top: 14px; font-family: Georgia, serif; font-size: 20px; font-weight: 500; line-height: 1.2; }
+.kol h3, .vid h4 { margin: 14px 0 0; font-family: Georgia, serif; font-size: 20px; font-weight: 500; line-height: 1.2; }
 .kol p, .vid p { margin: 4px 0 12px; color: var(--muted); font-size: 14px; line-height: 1.4; }
 .kol-aksi { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
 .kol-aksi a { padding: 10px 0; border-bottom: 1px solid transparent; font-size: 15px; font-weight: 700; }
@@ -69,12 +66,13 @@ h4 { margin: 0; }
 .pendrive-pilih label { display: flex; min-height: 44px; align-items: center; gap: 10px; cursor: pointer; } .pendrive-pilih input { width: 20px; height: 20px; accent-color: var(--moss); }
 .pendrive-beli { display: grid; gap: 10px; text-align: center; }
 
-#template-designs .template-mini { width: 60px; height: 96px; border-radius: 6px; font-size: 15px; }
 .mini-kad { width: 60px; height: 96px; border-radius: 6px; object-fit: cover; }
 #template-designs { grid-template-columns: repeat(5, 1fr); }
 .design-choice-grid[hidden] { display: none; }
 #template-designs button { justify-content: flex-start; padding: 12px 6px; } #template-designs button > strong { font-size: 14px; line-height: 1.25; }
 #order-whatsapp { margin-top: 9px; }
+
+.price s { margin-left: 6px; } .price s[hidden] { display: none; } .addons b, .addon-choice-grid b { font-weight: inherit; }
 
 /* troli */
 .troli-btn { position: fixed; bottom: 20px; left: 20px; z-index: 60; min-height: 52px; border: 3px solid #fff; border-radius: 999px; padding: 8px 20px; background: var(--moss-dark); color: #fff; box-shadow: 0 12px 30px rgba(20, 35, 24, .3); cursor: pointer; font-weight: 700; }
@@ -120,7 +118,7 @@ h4 { margin: 0; }
 }
 @media (max-width: 620px) {
   .produk { grid-template-columns: 1fr 1fr; gap: 22px 14px; } .produk img { height: 150px; }
-  .koleksi-grid, .video-grid { grid-template-columns: 1fr 1fr; gap: 30px 14px; } .kol h4, .vid h4 { font-size: 18px; } .kol-aksi { align-items: stretch; flex-direction: column; gap: 4px; } .kol-aksi a { text-align: center; }
+  .koleksi-grid, .video-grid { grid-template-columns: 1fr 1fr; gap: 30px 14px; } .kol h3, .vid h4 { font-size: 18px; } .kol-aksi { align-items: stretch; flex-direction: column; gap: 4px; } .kol-aksi a { text-align: center; }
   .pendrive { grid-template-columns: 1fr; } #template-designs { grid-template-columns: repeat(3, 1fr); }
   .bengkel-beli { grid-template-columns: 1fr; } .troli-btn { bottom: 13px; left: 13px; }
 }

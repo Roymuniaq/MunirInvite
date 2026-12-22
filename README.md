@@ -13,7 +13,9 @@ sebagai sambungan belakang untuk:
 - `index.html`, `styles.css`, `kedai.css` — laman utama
 - `script.js` — borang tempahan kad digital (Apps Script)
 - **`tetapan.js` — harga dan nombor WhatsApp. Ubah di sini dahulu.**
-- `kedai.js`, `troli.js` — koleksi, video, lagu dan troli (pesanan ke WhatsApp)
+- `kedai.js`, `troli.js` — koleksi 20 design, video, lagu dan troli (pesanan ke
+  WhatsApp). Pautan demo T01–T05 ada di bahagian `koleksi` dalam `kedai.js`.
+- `aset/T01.jpg` … `T20.jpg` — gambar kad 400 × 640 dalam koleksi
 - `kad/` — kad digital T06–T20 (`kad/?d=T06` untuk demo)
 - `cetak.html` — pelanggan isi butiran, lihat kad, pilih PDF atau cetak & pos
 - `studio.html` — alat pemilik untuk siapkan kad, PDF dan video (tidak dipautkan)
@@ -28,6 +30,13 @@ Nota: `apps-script/Code.gs` disebut di bawah tetapi tiada dalam repo ini. Kod
 yang sedang berjalan hanya ada dalam editor Apps Script anda.
 
 ## Kerja harian
+
+### Tukar harga
+
+1. Ubah angka dalam `tetapan.js`. Laman, borang dan troli ikut harga itu.
+2. Untuk pakej kad digital dan tambahan, ubah juga harga dalam `Code.gs` di
+   editor Apps Script, kemudian `Deploy > New version`. Kalau tidak, resit di
+   laman betul tetapi jumlah dalam Google Sheet masih harga lama.
 
 ### Bila pesanan masuk
 
