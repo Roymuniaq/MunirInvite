@@ -10,12 +10,58 @@ sebagai sambungan belakang untuk:
 
 ## Fail utama
 
-- `index.html` — kandungan website dan borang tempahan
-- `styles.css` — reka bentuk website
-- `script.js` — pilihan pakej, kiraan harga dan sambungan Apps Script
-- `munir-invite-logo.png` — logo dan ikon tab
-- `payment-qr.jpeg` — QR bayaran
-- `apps-script/Code.gs` — kod yang perlu disalin ke Google Apps Script
+- `index.html`, `styles.css`, `kedai.css` — laman utama
+- `script.js` — borang tempahan kad digital (Apps Script)
+- **`tetapan.js` — harga dan nombor WhatsApp. Ubah di sini dahulu.**
+- `kedai.js`, `troli.js` — koleksi, video, lagu dan troli (pesanan ke WhatsApp)
+- `kad/` — kad digital T06–T20 (`kad/?d=T06` untuk demo)
+- `cetak.html` — pelanggan isi butiran, lihat kad, pilih PDF atau cetak & pos
+- `studio.html` — alat pemilik untuk siapkan kad, PDF dan video (tidak dipautkan)
+- `enjin/` — 15 design, lukisan PDF dan 10 template video
+- `video/` — contoh video bertanda air
+- `muzik/katalog.js`, `muzik/preview/` — senarai lagu dan preview 30 saat
+- `pelanggan/` — fail kad pelanggan untuk pautan pendek
+- `alat/` — skrip untuk jana semula gambar, video dan lagu
+- `munir-invite-logo.png`, `payment-qr.jpeg` — logo dan QR bayaran
+
+Nota: `apps-script/Code.gs` disebut di bawah tetapi tiada dalam repo ini. Kod
+yang sedang berjalan hanya ada dalam editor Apps Script anda.
+
+## Kerja harian
+
+### Bila pesanan masuk
+
+Pesanan kad cetak datang dengan pautan `studio.html#k=…`. Buka pautan itu dan
+butiran pelanggan terus terisi. Untuk produk lain, buka `studio.html` dan isi
+butiran.
+
+- **Kad digital:** tekan `Salin pautan kad`. Untuk pautan pendek, tekan
+  `Simpan fail pautan pendek`, muat naik fail `.json` ke folder `pelanggan/`,
+  kemudian guna `kad/?id=nama-fail`. Repo ini awam, jadi butiran dalam folder
+  itu boleh dibaca orang.
+- **PDF:** selepas bayaran disahkan, muat turun PDF atau tekan `Salin pautan PDF
+  pelanggan` supaya pelanggan muat turun sendiri. Saiz siap 127 × 178 mm,
+  bleed 3 mm, 300 dpi, RGB. Minta kedai cetak buat proof warna dahulu.
+- **Video:** guna Google Chrome terkini di komputer supaya fail keluar sebagai
+  MP4. Rakaman berjalan 15 saat; jangan tukar tab.
+
+Tanda air dan pautan pelanggan hanya halangan biasa. Orang yang mahir kod masih
+boleh memintasnya kerana semuanya berjalan dalam pelayar.
+
+### Tambah lagu
+
+1. Pastikan anda ada hak menjual lagu itu (gubahan sendiri, domain awam, atau
+   lesen bertulis untuk salinan dan jualan).
+2. Buat preview 30 saat:
+
+   ```bash
+   ffmpeg -i lagu.mp3 -t 30 -af "afade=t=out:st=27.5:d=2.5" -b:a 96k muzik/preview/nama-lagu.mp3
+   ```
+
+3. Tambah satu baris dalam `muzik/katalog.js`. Medan `hak` wajib diisi; lagu
+   tanpa `hak` tidak dipaparkan.
+4. Simpan lagu penuh dalam Google Drive dan hantar pautan selepas bayaran.
+   Jangan letak lagu penuh dalam repo awam ini.
 
 ## A. Sediakan Google Sheet
 
@@ -88,7 +134,9 @@ Upload kandungan folder ini ke bahagian utama repository:
 - `styles.css`
 - `munir-invite-logo.png`
 - `payment-qr.jpeg`
-- folder `apps-script`
+- folder `aset`, `enjin`, `kad`, `muzik`, `video`, `pelanggan`
+- `kedai.css`, `kedai.js`, `troli.js`, `tetapan.js`, `borang.js`
+- `cetak.html`, `cetak.js`, `studio.html`, `studio.js`
 
 Kemudian buka:
 
@@ -104,7 +152,7 @@ Jika repository bernama `kadkahwinonline`, alamatnya dijangka:
 
 ## G. Ujian wajib
 
-1. Pilih pakej, rekaan dan warna.
+1. Pilih pakej, rekaan (cuba satu daripada T06–T20) dan warna.
 2. Isi nama serta nombor WhatsApp.
 3. Pilih bukti bayaran JPG, PNG atau PDF yang lebih kecil daripada 5MB.
 4. Tekan `Hantar bukti & jana resit`.

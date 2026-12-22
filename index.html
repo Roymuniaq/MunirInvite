@@ -5,13 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Pilih template atau tempah rekaan custom untuk kad jemputan kahwin digital anda."
+      content="Kad kahwin digital, kad cetak, video jemputan dan lagu majlis. Tempah terus di sini atau bincang custom deal di WhatsApp."
     />
     <meta name="theme-color" content="#344936" />
     <link rel="icon" type="image/png" href="munir-invite-logo.png" />
     <link rel="apple-touch-icon" href="munir-invite-logo.png" />
-    <title>Munir Invite | Kad Kahwin Digital</title>
+    <title>Munir Invite | Kad Kahwin Digital, Cetak &amp; Video</title>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="kedai.css" />
+    <script src="tetapan.js" defer></script>
+    <script src="troli.js" defer></script>
+    <script src="enjin/designs.js" defer></script>
+    <script src="enjin/video.js" defer></script>
+    <script src="muzik/katalog.js" defer></script>
+    <script src="kedai.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -22,7 +29,10 @@
           <span>Munir Invite</span>
         </a>
         <nav aria-label="Navigasi utama">
-          <a href="#template">Template</a>
+          <a href="#template">Kad digital</a>
+          <a href="#cetak">Kad cetak</a>
+          <a href="#video">Video</a>
+          <a href="#lagu">Lagu</a>
           <a href="#harga">Harga</a>
           <a href="#order">Tempahan</a>
           <a
@@ -68,7 +78,7 @@
             <p class="couple">Pasangan</p>
             <div class="date-rule">
               <span></span>
-              <strong>08 · 08 · 2026</strong>
+              <strong>07 · 08 · 2027</strong>
               <span></span>
             </div>
             <p class="hero-venue">Dewan Seri Cinta · Kuala Lumpur</p>
@@ -77,6 +87,20 @@
           <div class="floral-dot dot-two"></div>
           <div class="floral-line line-one"></div>
           <div class="floral-line line-two"></div>
+        </div>
+      </section>
+
+      <section class="pilihan" aria-label="Produk dan cara tempah">
+        <div class="produk">
+          <a href="#koleksi"><img src="aset/T06.jpg" alt="" width="400" height="640" /><strong>Kad digital</strong><span>20 design, kongsi di WhatsApp</span></a>
+          <a href="#cetak"><img src="aset/kad-cetak.jpg" alt="" width="700" height="480" /><strong>Kad cetak</strong><span>Muat turun PDF atau kami pos</span></a>
+          <a href="#video"><img src="video/V05.jpg" alt="" width="360" height="640" /><strong>Video jemputan</strong><span>10 template, 15 saat</span></a>
+          <a href="#lagu"><img src="video/V07.jpg" alt="" width="360" height="640" /><strong>Lagu majlis</strong><span>Muat turun atau pendrive</span></a>
+        </div>
+        <div class="cara-tempah">
+          <div><h2>Dua cara untuk tempah</h2><p>Dah tahu nak yang mana? Tempah terus. Ada bajet, tema atau pakej sendiri? Kita bincang dulu.</p></div>
+          <a class="button button-primary" href="#order">Tempah terus di sini</a>
+          <button class="button button-whatsapp" type="button" data-wa="Salam Munir Invite, saya nak bincang custom deal.&#10;&#10;Produk (kad digital / cetak / video / lagu): &#10;Tema atau warna: &#10;Tarikh majlis: &#10;Bajet: ">Custom deal di WhatsApp</button>
         </div>
       </section>
 
@@ -262,6 +286,46 @@
             </div>
           </article>
         </div>
+
+        <div class="koleksi" id="koleksi">
+          <h3>15 design baharu</h3>
+          <p>Tekan gambar untuk buka kad penuh, lengkap dengan animasi, lagu dan kiraan hari.</p>
+          <div class="koleksi-grid" id="koleksi-baharu"></div>
+        </div>
+      </section>
+
+      <section class="section cetak-section" id="cetak">
+        <div class="cetak-imej"><img src="aset/kad-cetak.jpg" alt="Kad cetak design Songket Diraja dan Arabesque Zamrud, muka depan dan belakang" width="1400" height="960" loading="lazy" /></div>
+        <div class="cetak-copy">
+          <h2>Kad yang boleh dipegang dan disimpan.</h2>
+          <p>Semua 15 design baharu boleh dijadikan kad cetak 5 × 7 inci, depan dan belakang. Isi nama dan butiran majlis, lihat kad anda sendiri, kemudian pilih:</p>
+          <dl class="pilih-cetak">
+            <div><dt>Muat turun PDF</dt><dd>Fail sedia cetak untuk mana-mana kedai cetak. <b data-harga="pdf"></b></dd></div>
+            <div><dt>Cetak &amp; pos</dt><dd>50 hingga 500 keping, terus sampai ke rumah anda. <b>Sebut harga ikut kuantiti</b></dd></div>
+          </dl>
+          <a class="button button-primary" href="cetak.html">Cuba dengan nama anda</a>
+        </div>
+      </section>
+
+      <section class="section video-section" id="video">
+        <div class="section-heading">
+          <div><h2>Video jemputan untuk status dan Reels.</h2></div>
+          <p>15 saat, menegak, siap dengan lagu latar. Tekan untuk tonton, kami tukar nama dan tarikh kepada majlis anda.</p>
+        </div>
+        <div class="video-grid" id="senarai-video"></div>
+      </section>
+
+      <section class="section lagu-section" id="lagu">
+        <div class="section-heading">
+          <div><h2>Lagu untuk hari kenduri.</h2></div>
+          <p>Dengar preview dulu. Suka satu folder, muat turun terus. Nak semua, ambil dalam pendrive.</p>
+        </div>
+        <div class="lagu-grid" id="senarai-lagu"></div>
+        <div class="pendrive">
+          <div><h3>Pendrive koleksi lagu</h3><p>Pilih folder, kami salin ke pendrive dan pos. Cucuk terus pada PA system atau kereta.</p></div>
+          <div class="pendrive-pilih" id="pilih-pendrive" role="group" aria-label="Folder dalam pendrive"></div>
+          <div class="pendrive-beli"><strong data-harga="pendrive"></strong><button class="button button-primary" type="button" id="tambah-pendrive">Tambah pendrive ke troli</button></div>
+        </div>
       </section>
 
       <section class="section custom-section" id="custom">
@@ -389,7 +453,7 @@
               <span>RM</span><strong>39</strong><small>/ jemputan</small>
             </div>
             <ul>
-              <li><span>✓</span>Pilih 1 daripada 5 template</li>
+              <li><span>✓</span>Pilih 1 daripada 20 template</li>
               <li><span>✓</span>Nama, tarikh &amp; lokasi majlis</li>
               <li><span>✓</span>Pautan Maps / Waze</li>
               <li><span>✓</span>1 kali pindaan kecil</li>
@@ -416,7 +480,7 @@
               <span>RM</span><strong>69</strong><small>/ jemputan</small>
             </div>
             <ul>
-              <li><span>✓</span>Pilih 1 daripada 5 template</li>
+              <li><span>✓</span>Pilih 1 daripada 20 template</li>
               <li><span>✓</span>Semua fungsi Pakej Asas</li>
               <li><span>✓</span>Muzik latar &amp; countdown</li>
               <li><span>✓</span>Galeri foto / atur cara</li>
@@ -693,6 +757,9 @@
               <button type="button" class="button button-primary generate-receipt" id="generate-receipt" disabled>
                 2. Hantar bukti &amp; jana resit
               </button>
+              <button type="button" class="button button-whatsapp generate-receipt" id="order-whatsapp" disabled>
+                Atau tempah melalui WhatsApp
+              </button>
               <small class="requirement-note" id="requirement-note">
                 Pilih rekaan, warna, isi nama dan nombor WhatsApp, kemudian pilih bukti bayaran.
               </small>
@@ -951,6 +1018,13 @@
             <p>
               Anda akan menerima pautan jemputan yang boleh dikongsi melalui
               WhatsApp, Telegram, Facebook atau mana-mana aplikasi.
+            </p>
+          </details>
+          <details>
+            <summary>Boleh ke saya cetak sendiri?</summary>
+            <p>
+              Boleh. Pilih fail PDF, kemudian hantar kepada mana-mana kedai
+              cetak. Kalau tak sempat, pilih cetak dan pos.
             </p>
           </details>
         </div>
