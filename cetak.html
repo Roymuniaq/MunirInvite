@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Isi butiran majlis, lihat kad cetak anda dan pilih PDF atau kad bercetak yang dipos." />
+    <meta name="theme-color" content="#344936" />
+    <title>Kad Cetak | Munir Invite</title>
+    <link rel="icon" type="image/png" href="aset/logo-kecil.png" />
+    <link rel="stylesheet" href="enjin/fon.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="kedai.css" />
+    <script src="tetapan.js" defer></script>
+    <script src="troli.js" defer></script>
+    <script src="enjin/designs.js" defer></script>
+    <script src="enjin/lukis.js" defer></script>
+    <script src="borang.js" defer></script>
+    <script src="cetak.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html"><img class="brand-logo" src="aset/logo-kecil.png" alt="" /><span>Munir Invite</span></a>
+      <nav aria-label="Navigasi utama"><a class="nav-cta" href="index.html#cetak">Kembali ke kedai</a></nav>
+    </header>
+    <main class="bengkel" id="bengkel">
+      <div class="bengkel-kepala">
+        <h1 id="tajuk-cetak">Kad cetak anda</h1>
+        <p id="ket-cetak">Isi butiran majlis dan lihat kad berubah. Bila puas hati, pilih PDF atau biar kami cetak dan pos.</p>
+      </div>
+      <form class="bengkel-borang" id="borang" novalidate></form>
+      <section class="bengkel-lihat" aria-label="Pratonton kad">
+        <div class="lembar" id="lembar"></div>
+        <div class="bengkel-beli" id="beli">
+          <div class="beli-kad"><h2>Fail PDF</h2><p>Sedia cetak, saiz 5 × 7 inci, depan dan belakang. Hantar ke mana-mana kedai cetak.</p><strong data-harga="pdf"></strong><button class="button button-primary" type="button" id="beli-pdf">Tambah PDF ke troli</button></div>
+          <div class="beli-kad"><h2>Cetak &amp; pos</h2><p>Kami cetak dan pos terus ke rumah anda.</p><label>Kuantiti<select id="kuantiti"></select></label><strong id="harga-cetak"></strong><button class="button button-primary" type="button" id="beli-cetak">Tambah cetakan ke troli</button></div>
+          <button class="button button-outline" type="button" id="contoh-pdf">Muat turun contoh PDF (bertanda air)</button>
+        </div>
+        <div class="bengkel-beli" id="siap" hidden><button class="button button-primary" type="button" id="pdf-penuh">Muat turun PDF</button><p>Saiz siap 127 × 178 mm dengan bleed 3 mm. Beritahu kedai cetak supaya cetak pada saiz sebenar (100%).</p></div>
+      </section>
+    </main>
+    <div class="status-toast" id="status-toast" role="status"></div>
+  </body>
+</html>

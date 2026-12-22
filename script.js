@@ -39,6 +39,7 @@ const proofFileName = document.querySelector("#proof-file-name");
 const customerName = document.querySelector("#customer-name");
 const customerPhone = document.querySelector("#customer-phone");
 const generateReceiptButton = document.querySelector("#generate-receipt");
+const orderWhatsappButton = document.querySelector("#order-whatsapp");
 const requirementNote = document.querySelector("#requirement-note");
 const automaticReceipt = document.querySelector("#auto-receipt");
 let toastTimer;
@@ -69,11 +70,11 @@ function canGenerateReceipt() {
   );
 }
 
-function showToast(message) {
+function showToast(message, duration = 1800) {
   window.clearTimeout(toastTimer);
   toast.textContent = message;
   toast.classList.add("show");
-  toastTimer = window.setTimeout(() => toast.classList.remove("show"), 1800);
+  toastTimer = window.setTimeout(() => toast.classList.remove("show"), duration);
 }
 
 async function copyText(value, message) {
@@ -171,6 +172,7 @@ function updateSummary() {
 
   generateReceiptButton.disabled =
     Boolean(pendingSubmission) || !canGenerateReceipt();
+  orderWhatsappButton.disabled = !ready;
   requirementNote.hidden = canGenerateReceipt();
   updateProgress();
 }
@@ -436,7 +438,10 @@ window.addEventListener("message", (event) => {
   setSubmissionBusy(false);
 
   if (!result.success) {
-    showToast(result.message || "Tempahan tidak dapat dihantar.");
+    showToast(
+      `${result.message || "Tempahan tidak dapat dihantar."} Anda boleh tempah melalui WhatsApp.`,
+      6000,
+    );
     return;
   }
 
@@ -546,7 +551,10 @@ generateReceiptButton.addEventListener("click", async () => {
     const timeoutId = window.setTimeout(() => {
       pendingSubmission = null;
       setSubmissionBusy(false);
-      showToast("Penghantaran mengambil masa terlalu lama. Cuba sekali lagi.");
+      showToast(
+        "Penghantaran terlalu lama. Cuba sekali lagi atau tempah melalui WhatsApp.",
+        6000,
+      );
     }, 90000);
 
     pendingSubmission = { requestToken, timeoutId };
@@ -556,6 +564,10 @@ generateReceiptButton.addEventListener("click", async () => {
     setSubmissionBusy(false);
     showToast(error.message || "Bukti bayaran tidak dapat dihantar.");
   }
+});
+
+orderWhatsappButton.addEventListener("click", () => {
+  window.TROLI.wa(`Salam Munir Invite, saya nak tempah kad digital.\n\n${getOrderSummary()}`);
 });
 
 document.querySelector("#copy-new-receipt").addEventListener("click", () => {
