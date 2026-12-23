@@ -67,6 +67,7 @@ h4 { margin: 0; }
 .pendrive-pilih label { display: flex; min-height: 44px; align-items: center; gap: 10px; cursor: pointer; } .pendrive-pilih input { width: 20px; height: 20px; accent-color: var(--moss); }
 .pendrive-beli { display: grid; gap: 10px; text-align: center; }
 
+.lebih { color: #8a2f3a; font-weight: 700; white-space: nowrap; }
 .mini-kad { width: 60px; height: 96px; border-radius: 6px; object-fit: cover; }
 #template-designs { grid-template-columns: repeat(5, 1fr); }
 .design-choice-grid[hidden] { display: none; }

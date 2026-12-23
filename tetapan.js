@@ -15,6 +15,8 @@ window.TETAPAN = {
     // Apps Script, jadi tukar juga di sana bila angka di bawah berubah.
     kad: { Asas: 19, Lengkap: 29, Custom: 89 },
     kadAsal: { Asas: 39, Lengkap: 69, Custom: 149 }, // harga lama yang dipotong; null = jangan papar
+    // Design bertanda "Eksklusif": kad = tambahan atas harga pakej, video = harga penuh.
+    eksklusif: { kad: 20, video: 39 },
     tambahan: { english: 10, revision: 5, guestbook: 10 },
     pdf: 15, // fail PDF sedia cetak (depan + belakang)
     video: 25, // satu video jemputan 15 saat

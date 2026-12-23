@@ -24,18 +24,19 @@
     { id: "T05", nama: "Template 5", gaya: "Premium untuk majlis istimewa", url: `${demo}kad-kahwin-4/` },
     ...MI.designs.map((d) => ({ id: d.id, nama: d.nama, gaya: d.gaya, url: `kad/?d=${d.id}`, eksklusif: d.eksklusif })),
   ].sort(dulu);
+  const lebih = (d) => (d.eksklusif && H.eksklusif.kad ? ` <b class="lebih">+${RM(H.eksklusif.kad)}</b>` : ""), hargaVideo = (v) => (v.eksklusif ? H.eksklusif.video : H.video);
   const nama = (d) => `${d.id} — ${d.nama}`;
   const pautan = (d) => `href="${d.url}"${d.url.startsWith("http") ? ' target="_blank" rel="noreferrer"' : ""}`;
   $("#koleksi").innerHTML = koleksi.map((d) => `<article class="kol">
     <a ${pautan(d)} class="kol-imej" aria-label="Lihat demo ${e(d.nama)}"><img src="aset/${d.id}.jpg" alt="Contoh kad ${e(d.nama)}" width="400" height="640" loading="lazy">${tanda(d)}</a>
-    <h3>${e(d.nama)}</h3><p>${d.id} · ${e(d.gaya)}</p>
+    <h3>${e(d.nama)}</h3><p>${d.id} · ${e(d.gaya)}${lebih(d)}</p>
     <div class="kol-aksi"><a ${pautan(d)}>Lihat demo</a><button type="button" data-selection="${e(nama(d))}" aria-label="Tempah ${e(d.nama)}">Tempah</button></div></article>`).join("");
-  $("#template-designs").innerHTML = koleksi.map((d) => `<button type="button" data-order-design="${e(nama(d))}"><img class="mini-kad" src="aset/${d.id}.jpg" alt="" width="60" height="96" loading="lazy"><strong>${e(d.nama)}</strong></button>`).join("");
+  $("#template-designs").innerHTML = koleksi.map((d) => `<button type="button" data-order-design="${e(nama(d))}"><img class="mini-kad" src="aset/${d.id}.jpg" alt="" width="60" height="96" loading="lazy"><strong>${e(d.nama)}${lebih(d)}</strong></button>`).join("");
 
   /* video */
   $("#senarai-video").innerHTML = [...MI.videos].sort(dulu).map((v) => `<article class="vid">
     <div class="vid-bingkai"><video src="video/${v.id}.mp4" poster="video/${v.id}.jpg" preload="none" playsinline width="360" height="640" aria-label="Contoh video ${e(v.nama)}"></video>${tanda(v)}<button type="button" class="main" aria-label="Main video ${e(v.nama)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
-    <h4>${e(v.nama)}</h4><p>${v.id} · ${e(v.gaya)}</p><button type="button" class="tambah" data-video="${v.id}">Tambah ${harga(H.video) === RM(H.video || 0) ? RM(H.video) : "ke troli"}</button></article>`).join("");
+    <h4>${e(v.nama)}</h4><p>${v.id} · ${e(v.gaya)}</p><button type="button" class="tambah" data-video="${v.id}">Tambah ${hargaVideo(v) == null ? "ke troli" : RM(hargaVideo(v))}</button></article>`).join("");
   const media = [];
   const hentiLain = (m) => media.forEach((x) => x !== m && x.pause());
   document.querySelectorAll(".vid-bingkai").forEach((b) => {
@@ -44,7 +45,7 @@
     v.onplay = () => { hentiLain(v); m.classList.add("jalan"); m.setAttribute("aria-label", "Henti video"); };
     v.onpause = v.onended = () => { m.classList.remove("jalan"); m.setAttribute("aria-label", "Main video"); };
   });
-  document.querySelectorAll("[data-video]").forEach((b) => (b.onclick = () => { const v = MI.video(b.dataset.video); tambah({ id: v.id, nama: `Video ${v.id} ${v.nama}`, butir: "MP4 15 saat", harga: H.video }); }));
+  document.querySelectorAll("[data-video]").forEach((b) => (b.onclick = () => { const v = MI.video(b.dataset.video); tambah({ id: v.id, nama: `Video ${v.id} ${v.nama}`, butir: "MP4 15 saat", harga: hargaVideo(v) }); }));
 
   /* lagu */
   const folder = window.KATALOG_LAGU.map((f) => ({ ...f, lagu: f.lagu.filter((l) => l.hak) })).filter((f) => f.lagu.length);

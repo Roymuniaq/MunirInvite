@@ -38,6 +38,9 @@ yang sedang berjalan hanya ada dalam editor Apps Script anda.
 2. Untuk pakej kad digital dan tambahan, ubah juga harga dalam `Code.gs` di
    editor Apps Script, kemudian `Deploy > New version`. Kalau tidak, resit di
    laman betul tetapi jumlah dalam Google Sheet masih harga lama.
+3. Harga design eksklusif ada dalam `eksklusif`: `kad` ditambah atas harga
+   pakej, `video` ialah harga penuh. `Code.gs` belum kenal tambahan ini, jadi
+   jumlah pesanan T21 dalam Google Sheet kurang sebanyak `eksklusif.kad`.
 
 ### Bila pesanan masuk
 
