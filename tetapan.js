@@ -18,6 +18,9 @@ window.TETAPAN = {
     // Design bertanda "Eksklusif": kad = tambahan atas harga pakej, video = harga penuh.
     eksklusif: { kad: 20, video: 39 },
     tambahan: { english: 10, revision: 5, guestbook: 10 },
+    // Pakej 3 dalam 1 (kad online Lengkap + cetak & pos + lagu): jumlah harga biasa tolak "jimat".
+    // Tukar kepada null untuk tutup pakej ini.
+    pakej: { jimat: 20 },
     pdf: 15, // fail PDF sedia cetak (depan + belakang)
     video: 25, // satu video jemputan 15 saat
     folderLagu: 9, // muat turun satu folder lagu

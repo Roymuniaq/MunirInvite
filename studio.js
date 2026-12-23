@@ -37,7 +37,7 @@
       const v = MI.video($("#templat").value), data = { ...MI.contoh(MI.design(v.design)), ...b.baca(), lunas: 1 }, s = await MI.videoSedia(v, data, 1080);
       const c = document.createElement("canvas"); c.width = 1080; c.height = 1920; const x = c.getContext("2d"); MI.videoLukis(x, s, 0);
       ac = new AudioContext(); await ac.resume();
-      const f = $("#fail-lagu").files[0], buf = await ac.decodeAudioData(f ? await f.arrayBuffer() : await (await fetch(`muzik/preview/${v.muzik}.mp3`)).arrayBuffer());
+      const f = $("#fail-lagu").files[0], buf = await ac.decodeAudioData(f ? await f.arrayBuffer() : await (await fetch(`muzik/preview/${encodeURIComponent(window.LAGU_UTAMA || v.muzik)}.mp3`)).arrayBuffer());
       const src = ac.createBufferSource(), gn = ac.createGain(), out = ac.createMediaStreamDestination(); src.buffer = buf; src.connect(gn).connect(out);
       const r = new MediaRecorder(new MediaStream([...c.captureStream(30).getVideoTracks(), ...out.stream.getAudioTracks()]), { mimeType: JENIS, videoBitsPerSecond: 9e6, audioBitsPerSecond: 160000 }), keping = [];
       r.ondataavailable = (ev) => ev.data.size && keping.push(ev.data);

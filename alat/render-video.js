@@ -8,14 +8,14 @@ const FPS = 30, LEBAR = 720, TINGGI = 1280;
 (async () => {
   const srv = http.createServer((q, r) => {
     const p = decodeURIComponent(q.url.split("?")[0]);
-    if (p === "/_v.html") { r.writeHead(200, { "content-type": "text/html" }); return r.end('<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/enjin/fon.css"><canvas id="c"></canvas>' + ["tari-data", "tari", "designs", "lukis", "zarah", "video"].map((x) => `<script src="/enjin/${x}.js"></script>`).join("")); }
+    if (p === "/_v.html") { r.writeHead(200, { "content-type": "text/html" }); return r.end('<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/enjin/fon.css"><canvas id="c"></canvas>' + ["tari-data", "tari", "designs", "lukis", "zarah", "video"].map((x) => `<script src="/enjin/${x}.js"></script>`).join("") + '<script src="/muzik/katalog.js"></script>'); }
     fs.readFile(path.join(AKAR, path.normalize(p)), (e, b) => { r.writeHead(e ? 404 : 200, { "content-type": JENIS[path.extname(p)] || "application/octet-stream" }); r.end(b); });
   });
   await new Promise((k) => srv.listen(0, "127.0.0.1", k));
   const b = await chromium.launch(), url = `http://127.0.0.1:${srv.address().port}/_v.html`;
   const satu = async (id) => {
     const p = await b.newPage(); await p.goto(url);
-    const muzik = await p.evaluate(async ([id, w, h]) => { const v = MI.video(id); window.S = await MI.videoSedia(v, MI.contoh(MI.design(v.design)), w); const c = document.getElementById("c"); c.width = w; c.height = h; window.X = c.getContext("2d"); return v.muzik; }, [id, LEBAR, TINGGI]);
+    const muzik = await p.evaluate(async ([id, w, h]) => { const v = MI.video(id); window.S = await MI.videoSedia(v, MI.contoh(MI.design(v.design)), w); const c = document.getElementById("c"); c.width = w; c.height = h; window.X = c.getContext("2d"); return window.LAGU_UTAMA || v.muzik; }, [id, LEBAR, TINGGI]);
     const saat = 15, mp4 = path.join(AKAR, "video", `${id}.mp4`);
     const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(FPS), "-i", "-", "-ss", "0", "-t", String(saat), "-i", path.join(LAGU, `${muzik}.mp3`), "-af", `afade=t=in:d=0.3,afade=t=out:st=${saat - 1.6}:d=1.6`, "-c:v", "libx264", "-preset", "medium", "-crf", "26", "-pix_fmt", "yuv420p", "-threads", "2", "-c:a", "aac", "-b:a", "96k", "-shortest", "-movflags", "+faststart", mp4], { stdio: ["pipe", "inherit", "inherit"] });
     for (let i = 0; i < saat * FPS; i += 15) {

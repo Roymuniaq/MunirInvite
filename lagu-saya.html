@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Lagu saya | Munir Invite</title>
+    <link rel="icon" type="image/png" href="aset/logo-kecil.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="kedai.css" />
+    <script src="tetapan.js" defer></script>
+    <script src="troli.js" defer></script>
+    <script src="muzik/katalog.js" defer></script>
+    <script src="enjin/mp3.js" defer></script>
+    <script src="lagu-saya.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html"><img class="brand-logo" src="aset/logo-kecil.png" alt="" /><span>Munir Invite</span></a>
+      <nav aria-label="Navigasi utama"><a class="nav-cta" href="studio.html">Studio pemilik</a></nav>
+    </header>
+    <main class="lagu-saya">
+      <h1>Lagu saya</h1>
+      <p>Masukkan lagu anda, pilih satu untuk semua kad online, kemudian simpan. Lagu diproses dalam telefon atau komputer anda sahaja.</p>
+      <label class="jatuh" id="jatuh"><input type="file" id="fail" accept=".mp3,audio/mpeg" multiple><strong>Pilih fail MP3</strong><span>Boleh pilih banyak lagu sekali gus</span></label>
+      <p>Masukkan lagu yang anda cipta sendiri atau ada lesen untuk dijual. Lagu artis perlu kebenaran pemilik rakaman dan penciptanya.</p>
+      <h2>Senarai lagu</h2>
+      <p id="ket-senarai"></p>
+      <form id="borang-lagu" novalidate><ul class="lagu-baris" id="senarai"></ul>
+        <button class="button button-primary" type="submit">Simpan untuk laman</button></form>
+      <section id="siap" hidden>
+        <h2>Tinggal dua langkah</h2>
+        <ol class="langkah" id="langkah"></ol>
+        <p>Laman berubah dalam satu dua minit selepas itu. Simpan lagu penuh dalam Google Drive anda dan hantar pautannya selepas pelanggan bayar.</p>
+      </section>
+    </main>
+    <div class="status-toast" id="status-toast" role="status"></div>
+  </body>
+</html>

@@ -17,6 +17,7 @@
     <script src="enjin/lukis.js" defer></script>
     <script src="enjin/zarah.js" defer></script>
     <script src="enjin/video.js" defer></script>
+    <script src="muzik/katalog.js" defer></script>
     <script src="borang.js" defer></script>
     <script src="studio.js" defer></script>
   </head>
@@ -26,13 +27,13 @@
       <nav aria-label="Navigasi utama"><a class="nav-cta" href="index.html">Lihat kedai</a></nav>
     </header>
     <main class="bengkel">
-      <div class="bengkel-kepala"><h1>Studio pemilik</h1><p>Isi butiran pelanggan sekali, kemudian keluarkan kad digital, PDF dan video tanpa tanda air. Halaman ini tidak dipautkan dari kedai. Jangan kongsi alamatnya.</p></div>
+      <div class="bengkel-kepala"><h1>Studio pemilik</h1><p>Isi butiran pelanggan sekali, kemudian keluarkan kad digital, PDF dan video tanpa tanda air. Halaman ini tidak dipautkan dari kedai. Jangan kongsi alamatnya. Nak tukar lagu? Buka <a href="lagu-saya.html"><u>Lagu saya</u></a>.</p></div>
       <form class="bengkel-borang" id="borang" novalidate></form>
       <div class="bengkel-lihat">
         <section class="beli-kad"><h2>Kad digital</h2>
           <label>Pakej<select id="ciri"><option value="lengkap">Lengkap (muzik, countdown, galeri)</option><option value="asas">Asas</option></select></label>
           <label>Pautan foto galeri (https, satu baris satu)<textarea id="galeri" rows="2"></textarea></label>
-          <label>Pautan lagu latar (https, pilihan)<input id="muzik" type="url" placeholder="Kosongkan untuk guna lagu design"></label>
+          <label>Pautan lagu latar (https, pilihan)<input id="muzik" type="url" placeholder="Kosongkan untuk guna lagu utama kedai"></label>
           <div class="baris"><button class="button button-primary" type="button" id="salin-kad">Salin pautan kad</button><button class="button button-outline" type="button" id="lihat-kad">Buka kad</button><button class="button button-outline" type="button" id="json-kad">Simpan fail pautan pendek</button></div>
           <p>Untuk pautan pendek, muat naik fail itu ke folder <b>pelanggan</b> di GitHub. Alamat kad: <b id="alamat-pendek"></b></p></section>
         <section class="beli-kad"><h2>Kad cetak</h2><div class="lembar" id="lembar"></div><div class="baris"><button class="button button-primary" type="button" id="pdf">Muat turun PDF</button><button class="button button-outline" type="button" id="salin-pdf">Salin pautan PDF pelanggan</button></div></section>
