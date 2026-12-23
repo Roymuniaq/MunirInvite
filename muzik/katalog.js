@@ -1,5 +1,5 @@
 /* ============================================================
-   KATALOG LAGU
+   KATALOG LAGU — cara mudah tambah lagu: buka lagu-saya.html
    fail : nama fail preview 30 saat dalam muzik/preview/ (tanpa .mp3)
    hak  : bukti anda boleh jual lagu itu (gubahan sendiri, domain awam,
           atau nombor lesen / surat kebenaran). Lagu tanpa "hak" tidak
@@ -7,6 +7,11 @@
    Fail lagu PENUH jangan disimpan dalam repo ini — repo awam, sesiapa
    pun boleh ambil. Simpan dalam Google Drive, hantar pautan selepas bayar.
    ============================================================ */
+
+/* Satu lagu untuk semua kad online dan video. Isi nama fail preview,
+   atau "" supaya setiap design guna lagu asalnya sendiri. */
+window.LAGU_UTAMA = "terkini-tarian-kita";
+
 window.KATALOG_LAGU = [
   {
     id: "campur", nama: "Lagu Campur", ket: "Rentak ceria dan perlahan untuk sepanjang majlis.",

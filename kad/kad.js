@@ -33,7 +33,7 @@
     rsvp: '<path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>',
   };
   const sv = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ikon[k]}</svg>`;
-  const lagu = penuh ? data.muzik || ds.muzik : "";
+  const lagu = penuh ? data.muzik || window.LAGU_UTAMA || ds.muzik : "";
 
   kad.className = `belum belum-bar s-${ds.susun}${["Great Vibes", "Parisienne", "Sacramento", "Pinyon Script"].includes(ds.fon.tajuk) ? " skrip" : ""}`;
   if (contoh) kad.classList.add("ada-demo");

@@ -12,6 +12,11 @@
   document.querySelectorAll("[data-addon-id]").forEach((x) => (x.dataset.addonPrice = H.tambahan[x.dataset.addonId]));
   document.querySelectorAll("[data-wa]").forEach((x) => (x.onclick = (ev) => { ev.preventDefault(); wa(x.dataset.wa); }));
 
+  /* pakej 3 dalam 1 */
+  const pk = Object.keys(H.cetak).map((k) => [k, window.TROLI.pakej(k, "pendrive")]).filter(([, x]) => x);
+  $("#pakej").hidden = !pk.length;
+  if (pk.length) { $("#pakej-jimat").textContent = `RM${H.pakej.jimat}`; $("#pakej-harga").innerHTML = pk.map(([k, x]) => `<tr><th scope="row">${k} keping</th><td><s>RM${x.penuh}</s></td><td><strong>RM${x.harga}</strong></td></tr>`).join(""); }
+
   /* koleksi: T01–T05 ada laman demo sendiri, T06–T21 guna enjin kad/.
      Yang eksklusif diletak di hadapan. */
   const dulu = (a, b) => (b.eksklusif || 0) - (a.eksklusif || 0), tanda = (x) => (x.eksklusif ? '<b class="eks">Eksklusif</b>' : "");
@@ -61,7 +66,7 @@
   }));
   audio.onplay = () => { hentiLain(audio); semasa.closest("li").classList.add("jalan"); };
   audio.onpause = audio.onended = () => semasa?.closest("li").classList.remove("jalan");
-  audio.ontimeupdate = () => { if (semasa && audio.duration) semasa.closest("li").querySelector(".bar-lagu b").style.width = `${(100 * audio.currentTime) / audio.duration}%`; };
+  audio.ontimeupdate = () => { if (audio.duration) audio.volume = Math.min(1, Math.max(0, (audio.duration - audio.currentTime) / 2)); /* pudar di hujung preview */ if (semasa && audio.duration) semasa.closest("li").querySelector(".bar-lagu b").style.width = `${(100 * audio.currentTime) / audio.duration}%`; };
   document.querySelectorAll("[data-folder]").forEach((b) => (b.onclick = () => { const f = folder.find((x) => x.id === b.dataset.folder); tambah({ id: `folder-${f.id}`, nama: `Folder ${f.nama}`, butir: `${f.lagu.length} lagu, muat turun MP3`, harga: H.folderLagu }); }));
   $("#tambah-pendrive").onclick = () => {
     const p = [...document.querySelectorAll("#pilih-pendrive input:checked")].map((x) => x.value);

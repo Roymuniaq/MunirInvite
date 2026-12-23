@@ -22,6 +22,7 @@ sebagai sambungan belakang untuk:
 - `enjin/` — 16 design, lukisan PDF dan 11 template video;
   `tari.js` + `tari-data.js` melukis pasangan menari untuk T21 dan V11
 - `video/` — contoh video bertanda air
+- `lagu-saya.html` — masukkan lagu sendiri dan pilih lagu utama (pemilik sahaja)
 - `muzik/katalog.js`, `muzik/preview/` — senarai lagu dan preview 30 saat
 - `pelanggan/` — fail kad pelanggan untuk pautan pendek
 - `alat/` — skrip untuk jana semula gambar, video dan lagu
@@ -38,7 +39,9 @@ yang sedang berjalan hanya ada dalam editor Apps Script anda.
 2. Untuk pakej kad digital dan tambahan, ubah juga harga dalam `Code.gs` di
    editor Apps Script, kemudian `Deploy > New version`. Kalau tidak, resit di
    laman betul tetapi jumlah dalam Google Sheet masih harga lama.
-3. Harga design eksklusif ada dalam `eksklusif`: `kad` ditambah atas harga
+3. Pakej 3 dalam 1 = kad online Lengkap + cetak + lagu, tolak `pakej.jimat`.
+   Pesanannya masuk melalui WhatsApp, bukan Google Sheet.
+4. Harga design eksklusif ada dalam `eksklusif`: `kad` ditambah atas harga
    pakej, `video` ialah harga penuh. `Code.gs` belum kenal tambahan ini, jadi
    jumlah pesanan T21 dalam Google Sheet kurang sebanyak `eksklusif.kad`.
 
@@ -61,20 +64,20 @@ butiran.
 Tanda air dan pautan pelanggan hanya halangan biasa. Orang yang mahir kod masih
 boleh memintasnya kerana semuanya berjalan dalam pelayar.
 
-### Tambah lagu
+### Tukar atau tambah lagu
 
-1. Pastikan anda ada hak menjual lagu itu (gubahan sendiri, domain awam, atau
-   lesen bertulis untuk salinan dan jualan).
-2. Buat preview 30 saat:
-
-   ```bash
-   ffmpeg -i lagu.mp3 -t 30 -af "afade=t=out:st=27.5:d=2.5" -b:a 96k muzik/preview/nama-lagu.mp3
-   ```
-
-3. Tambah satu baris dalam `muzik/katalog.js`. Medan `hak` wajib diisi; lagu
-   tanpa `hak` tidak dipaparkan.
+1. Buka `lagu-saya.html`, pilih fail MP3 dan isi tajuk, folder dan hak jual.
+   Preview 30 saat dipotong dalam pelayar.
+2. Tandakan satu lagu sebagai **lagu utama semua kad**. Lagu itu dimainkan pada
+   semua kad online dan rakaman video baharu dalam studio.
+3. Tekan `Simpan untuk laman`, kemudian muat naik fail MP3 ke `muzik/preview/`
+   dan `katalog.js` ke `muzik/` di GitHub.
 4. Simpan lagu penuh dalam Google Drive dan hantar pautan selepas bayaran.
    Jangan letak lagu penuh dalam repo awam ini.
+
+Masukkan lagu yang anda ada hak menjualnya sahaja. Video contoh dalam `video/`
+menyimpan lagunya sendiri; jana semula dengan `alat/render-video.js` kalau nak
+ia ikut lagu utama yang baharu.
 
 ## A. Sediakan Google Sheet
 

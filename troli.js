@@ -70,6 +70,13 @@
     wa(s);
   });
 
-  window.TROLI = { RM, e, wa, salin, maklum, tambah(x) { isi.push(x); simpan(); maklum(`${x.nama} masuk troli.`); butang.classList.remove("lompat"); void butang.offsetWidth; butang.classList.add("lompat"); }, ada: (id) => isi.some((x) => x.id === id) };
+  /* Pakej 3 dalam 1. lagu = "pendrive" atau id folder. null = pakej ditutup atau harga belum tetap */
+  const pakej = (keping, lagu, eksklusif) => {
+    const H = T.harga, a = [H.kad.Lengkap, H.cetak[keping], lagu === "pendrive" ? H.pendrive : H.folderLagu, eksklusif ? H.eksklusif.kad || 0 : 0];
+    if (!H.pakej?.jimat || a.some((x) => x == null)) return null;
+    const penuh = a.reduce((x, y) => x + y, 0); return { penuh, harga: penuh - H.pakej.jimat };
+  };
+
+  window.TROLI = { pakej, RM, e, wa, salin, maklum, tambah(x) { isi.push(x); simpan(); maklum(`${x.nama} masuk troli.`); butang.classList.remove("lompat"); void butang.offsetWidth; butang.classList.add("lompat"); }, ada: (id) => isi.some((x) => x.id === id) };
   lukisButang();
 })();
