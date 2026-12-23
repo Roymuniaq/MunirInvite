@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Jana 8 instrumental untuk Munir Invite (MIDI -> FluidR3 GM -> MP3).
+"""Jana 9 instrumental untuk Munir Invite (MIDI -> FluidR3 GM -> MP3).
 
 Perlu: pip install mido ; apt install fluidsynth fluid-soundfont-gm ffmpeg
-Guna : python3 alat/jana-lagu.py FOLDER_LAGU_PENUH
+Guna : python3 alat/jana-lagu.py FOLDER_LAGU_PENUH [nama-lagu ...]
 Lagu penuh ditulis ke FOLDER_LAGU_PENUH (JANGAN letak dalam repo awam);
 preview 30 saat ditulis ke muzik/preview/.
 
 Hak: canon-d (Pachelbel) dan bridal-chorus (Wagner) ialah gubahan domain awam;
-enam lagi gubahan asli untuk Munir Invite. FluidR3 GM berlesen MIT.
+tujuh lagi gubahan asli untuk Munir Invite. FluidR3 GM berlesen MIT.
 """
 import re, subprocess, sys, random
 from concurrent.futures import ThreadPoolExecutor
@@ -196,6 +196,44 @@ def janji():
     return L
 
 
+def tarian():
+    """Tema T21/V11. 96 BPM: ayunan pasangan = 2 ketuk, tapak tangan bertemu pada bar 3."""
+    L = Lagu(96)
+    L.inst("gitar", 24, 92, 48, 70); L.inst("piano", 0, 100, 64, 80); L.inst("tali", 48, 66, 74, 100); L.inst("cello", 42, 74, 84, 90); L.inst("seruling", 73, 64, 54, 100)
+    L.inst("harpa", 46, 70, 40, 100); L.inst("bas", 32, 84); L.inst("glok", 9, 40, 80, 100); L.inst("dram", None, 62)
+    A = "D A Bm F#m G D Em A".split(); B = "G A F#m Bm G A D D".split()
+    a = ("F#5:1.5 E5:.5 D5:1 A4:1 C#5:1.5 D5:.5 E5:2 D5:1.5 C#5:.5 B4:1 F#4:1 A4:3 -:1 "
+         "B4:1 C#5:.5 D5:.5 G5:1 F#5:.5 G5:.5 F#5:1.5 E5:.5 D5:1 A4:1 G4:1 B4:.5 E5:.5 G5:1 F#5:.5 E5:.5 E5:2 C#5:1 A4:1")
+    b = ("G5:1.5 F#5:.5 G5:1 B5:1 A5:1.5 G5:.5 E5:2 F#5:1.5 E5:.5 F#5:1 A5:1 F#5:1 D5:1 B4:2 "
+         "B4:1 D5:1 G5:1 F#5:.5 E5:.5 E5:1.5 F#5:.5 G5:1 E5:1 F#5:1.5 E5:.5 D5:2 D5:3 -:1")
+    c = "F#4:2 A4:2 E4:2 A4:2 D4:2 F#4:2 C#4:2 F#4:2 G4:2 B4:2 F#4:2 A4:2 G4:2 B4:2 A4:2 C#5:2"
+    def iring(t, K, tahap):
+        for i, k in enumerate(K):
+            x = t + i * 4; r = kord(k, 3); u = kord(k, 4)
+            for j, p in enumerate((r[0], r[2], u[0], u[1], u[2], u[1], u[0], r[2])): L.n("gitar", x + j * .5, 1, p, 70 if j % 4 == 0 else 54)
+            L.n("bas", x, 1.8, r[0] - 12, 72); L.n("bas", x + 2, 1.8, r[2] - 12 if r[2] - 12 < 52 else r[0] - 12, 60)
+            if tahap:
+                for p in u[:3]: L.n("tali", x, 4, p, 46 + tahap * 6)
+                for d in range(4): L.n("dram", x + d + .5, .1, 70, 34); L.n("dram", x + d, .1, 70, 24)
+                L.n("dram", x, .2, 36, 48); L.n("dram", x + 2, .2, 36, 40)
+            if tahap > 1:
+                L.n("harpa", x, 2, u[2] + 12, 50); L.n("harpa", x + 1, 2, u[0] + 12, 44)
+    for j, p in enumerate("D3 A3 D4 F#4 A4 D5".split()): L.n("harpa", j * .5, 3, nota(p), 62)
+    for j, p in enumerate("G2 D3 G3 B3 D4 G4".split()): L.n("harpa", 4 + j * .33, 2, nota(p), 60)
+    for j, p in enumerate("A2 E3 A3 C#4 E4 A4".split()): L.n("harpa", 6 + j * .25, 2, nota(p), 64)
+    for p in ("D4", "F#4", "A4"): L.n("tali", 0, 4, nota(p), 40)
+    for p in ("G4", "B4", "D5"): L.n("tali", 4, 2, nota(p), 46)
+    for p in ("A4", "C#5", "E5"): L.n("tali", 6, 2, nota(p), 52)
+    t = 8; iring(t, A, 1); L.mel("piano", t, a, 90); t += 32
+    iring(t, A, 1); L.mel("piano", t, a, 88); L.mel("cello", t, c, 66); L.mel("glok", t, a, 34, 12); t += 32
+    iring(t, B, 2); L.mel("piano", t, b, 96); L.mel("seruling", t, b, 72); t += 32
+    iring(t, A, 2); L.mel("piano", t, a, 92); L.mel("seruling", t, a, 60, 12); L.mel("cello", t, c, 68); t += 32
+    for j, p in enumerate("D2 A2 D3 F#3 A3 D4 F#4 A4 D5".split()): L.n("harpa", t + j * .22, 5, nota(p), 62)
+    for p in ("D3", "A3", "D4", "F#4"): L.n("tali", t, 5, nota(p), 50)
+    L.n("piano", t, 5, nota("D5"), 78)
+    return L
+
+
 # ------------------------------------------------------ IRAMA LAGU KLASIK
 def joget():
     """Joget: rentak 3 melawan 2 (6/8), biola + akordion."""
@@ -317,7 +355,7 @@ def berinai():
     return L
 
 
-SEMUA = {"kahwin-canon-d": canon, "kahwin-bridal-chorus": bridal, "terkini-lembayung": lembayung, "terkini-janji-kita": janji,
+SEMUA = {"kahwin-canon-d": canon, "kahwin-bridal-chorus": bridal, "terkini-lembayung": lembayung, "terkini-janji-kita": janji, "terkini-tarian-kita": tarian,
          "klasik-joget-seri": joget, "klasik-zapin-restu": zapin, "campur-riang-kenduri": riang, "campur-malam-berinai": berinai}
 
 
@@ -337,4 +375,4 @@ def bina(nama, keluar):
 if __name__ == "__main__":
     keluar = Path(sys.argv[1]); keluar.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(4) as ex:
-        for x in ex.map(lambda n: bina(n, keluar), SEMUA): print(x)
+        for x in ex.map(lambda n: bina(n, keluar), sys.argv[2:] or SEMUA): print(x)

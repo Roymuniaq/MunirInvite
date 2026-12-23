@@ -1,4 +1,4 @@
-/* Munir Invite — pustaka 15 design (T06–T20).
+/* Munir Invite — pustaka 16 design (T06–T21).
    Setiap design melukis seninya sendiri dalam SVG, jadi seni yang sama boleh
    dipakai untuk kad digital, kad cetak (PDF) dan video.
    Ruang lukisan sentiasa 1000 unit lebar; tinggi (H) ikut media. */
@@ -683,6 +683,54 @@
     },
   };
 
-  const senarai = [T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20];
+  /* ============================================================
+     T21 Tarian Kita (eksklusif): pasangan pengantin menari di hadapan bulan.
+     Watak dan gerakannya dalam tari.js.
+     ============================================================ */
+  const T21 = {
+    id: "T21", susun: "tari", muzik: "terkini-tarian-kita", nama: "Tarian Kita", gaya: "Pengantin menari di bawah bulan", contoh: ["Aisyah", "Harith"], eksklusif: 1, tari: 1,
+    warna: { latar: "#12343b", gelap: "#0b2329", tinta: "#f8edd4", aksen: "#efcf94", kertas: "#f8edd4", tintaKertas: "#3a2024", aksenKertas: "#8a2f3a" },
+    fon: { tajuk: "Pinyon Script", wt: 400, badan: "Cormorant Garamond" }, buka: "tari", zarah: "kelopak", warnaZarah: ["#e7a49b", "#f3cdbf", "#d9777a"],
+    motif: (c) => ring(5, () => P(petal(25, 11), `fill="${c}"`)) + C(0, 0, 5, 'fill="#efcf94"') + [-1, 1].map((s) => P(`M${s * 24} 6C${s * 40} 14 ${s * 52} -8 ${s * 70} 0`, `fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"`) + G(at(s * 45, 3, 0.55, s * 68), P(leaf(26, 9), `fill="${c}"`))).join(""),
+    /* empat lapisan: langit, bukit + tanah, bunga hadapan, hiasan halaman krem */
+    pentas(H) {
+      const r = rng(2121), g = MI.tari.pentas(H), gy = g.gy, basuh = (id, fx, w) => `<filter id="${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${fx}" numOctaves="4" seed="7"/><feColorMatrix values="0 0 0 0 ${w[0]} 0 0 0 0 ${w[1]} 0 0 0 0 ${w[2]} 0 0 0 2.4 -1.05"/></filter>`;
+      let bin = ""; for (let i = 0; i < 90; i++) bin += C(r() * W, Math.pow(r(), 1.4) * gy * 0.75, 0.8 + Math.pow(r(), 5) * 3.4, `opacity="${f(0.25 + r() * 0.6)}"`);
+      const rabung = (y, t, n, sd) => { const q = rng(sd), a = []; for (let i = 0; i <= n; i++) a.push([(i / n) * 1040 - 20, y - Math.sin((i / n) * Math.PI * 2.3 + sd) * t - q() * t * 0.9]); let d = `M-20 ${f(H)}L${a[0].map(f).join(" ")}`; for (let i = 1; i <= n; i++) { const [x0, y0] = a[i - 1], [x1, y1] = a[i], mx = (x0 + x1) / 2; d += `C${f(mx)} ${f(y0)} ${f(mx)} ${f(y1)} ${f(x1)} ${f(y1)}`; } return d + `L1020 ${f(H)}Z`; };
+      const pokok = (x, y, s, w) => { let o = ""; for (let i = 0; i < 7; i++) o += C(x + (r() - 0.5) * 60 * s, y - (18 + r() * 58) * s, (17 + r() * 17) * s); return `<g fill="${w}">${o}${R(x - 3 * s, y - 30 * s, 6 * s, 34 * s)}</g>`; };
+      const kabus = (y, h, a, id) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0cf" stop-opacity="0"/><stop offset="1" stop-color="#cfe0cf" stop-opacity="${a}"/></linearGradient>|` + R(0, y, W, h, `fill="url(#${id})"`);
+      const [k1a, k1b] = kabus(gy - 250, 190, 0.34, "t21k").split("|"), [k2a, k2b] = kabus(gy - 120, 110, 0.22, "t21m").split("|");
+      const langit = `<defs><linearGradient id="t21a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2027"/><stop offset=".45" stop-color="#15434a"/><stop offset="1" stop-color="#4c8580"/></linearGradient>${basuh("t21b", "0.0022 0.006", [0.62, 0.8, 0.76])}${basuh("t21c", "0.004 0.0026", [0.02, 0.09, 0.12])}</defs>` + R(0, 0, W, H, 'fill="url(#t21a)"') + R(0, 0, W, H, 'filter="url(#t21c)" opacity=".5"') + R(0, 0, W, H, 'filter="url(#t21b)" opacity=".3"') + `<g fill="#fff4d8">${bin}</g>`;
+      let ph = ""; for (let i = 0; i < 15; i++) { const x = i < 8 ? r() * 330 - 20 : 690 + r() * 330; ph += pokok(x, gy - 58 + r() * 14, 0.7 + r() * 0.75, i % 2 ? "#1d4a4b" : "#174042"); }
+      let batu = ""; for (let i = 0; i < 60; i++) batu += `<ellipse cx="${f(r() * W)}" cy="${f(gy + 6 + r() * (H - gy))}" rx="${f(8 + r() * 40)}" ry="${f(1 + r() * 2.4)}" opacity="${f(0.05 + r() * 0.16)}"/>`;
+      const bukit = `<defs>${k1a}${k2a}${rgrad("t21d", [[0, "#f4dfae", 0.62], [0.55, "#a9b48e", 0.25], [1, "#0f3136", 0]], `gradientUnits="userSpaceOnUse" cx="500" cy="${f(gy + 12)}" r="470" gradientTransform="translate(0 ${f((gy + 12) * 0.86)}) scale(1 .14)"`)}${basuh("t21e", "0.012 0.03", [0.03, 0.12, 0.14])}<clipPath id="t21f"><path d="M0 ${f(gy - 40)}C300 ${f(gy - 62)} 700 ${f(gy - 62)} 1000 ${f(gy - 40)}V${f(H)}H0Z"/></clipPath></defs>` +
+        P(rabung(gy - 215, 42, 7, 3), 'fill="#6f9f97" opacity=".85"') + k1b + P(rabung(gy - 135, 30, 8, 8), 'fill="#3f7674"') + k2b + ph + P(`M0 ${f(gy - 40)}C300 ${f(gy - 62)} 700 ${f(gy - 62)} 1000 ${f(gy - 40)}V${f(H)}H0Z`, 'fill="#123a3e"') + `<g clip-path="url(#t21f)">` + R(0, gy - 70, W, H - gy + 70, 'filter="url(#t21e)" opacity=".55"') + `<ellipse cx="500" cy="${f(gy + 12)}" rx="470" ry="66" fill="url(#t21d)"/><g fill="#f4dfae">${batu}</g></g>`;
+      const bunga = (x, y, z, w, p) => G(at(x, y, z, r() * 60 - 30), ring(5, (i) => P(petal(22, 13), `fill="${i % 2 ? w : p}"`), r() * 70) + C(0, 0, 5.5, 'fill="#efcf94"'));
+      const rumpun = (s) => { let o = "", b = ""; for (let i = 0; i < 26; i++) { const u = i / 25, x0 = s < 0 ? u * 270 - 30 : 1030 - u * 270, t = (1 - u) * 190 + 50 + r() * 60, x1 = x0 + (r() - 0.35) * 70 * -s; o += P(`M${f(x0 - 5)} ${f(H + 6)}Q${f(x0)} ${f(H - t * 0.55)} ${f(x1)} ${f(H - t)}Q${f(x0 + 9)} ${f(H - t * 0.5)} ${f(x0 + 7)} ${f(H + 6)}Z`, `fill="${["#0b2a2e", "#103539", "#1b4c4a", "#0d2f33"][i % 4]}"`); if (i % 3 === 0) b += bunga(x1, H - t, 0.75 + r() * 0.65, ["#d9777a", "#f3cdbf", "#efb1a4"][i % 9 / 3 | 0], ["#c25c63", "#e7b3a4", "#dd948d"][i % 9 / 3 | 0]); else if (i % 3 === 1) b += C(x1, H - t, 4 + r() * 3, 'fill="#f4dfae"') + C(x1 + 12, H - t + 14, 3, 'fill="#f4dfae"'); } return o + b; };
+      /* halaman krem: sapuan cat air di kaki dan jambangan di bucu atas */
+      const sapu = `<defs>${basuh("t21g", "0.006 0.02", [0.85, 0.5, 0.46])}</defs>` + P(rabung(H * 0.925, 26, 6, 5), 'fill="#e9bfae" opacity=".5"') + P(rabung(H * 0.955, 18, 7, 2), 'fill="#d99d90" opacity=".42"') + `<g opacity=".28">${P(rabung(H * 0.93, 24, 6, 5), 'filter="url(#t21g)"')}</g>`;
+      const jambang = [-1, 1].map((s) => G(`translate(${s < 0 ? 0 : 1000} 0) scale(${-s} 1)`, [[10, 150, 100, 0.9], [60, 96, 128, 1], [130, 52, 150, 0.95], [205, 20, 118, 0.8]].map(([x, y, a, z]) => G(at(x, y, z * 1.5, a), P(leaf(62, 17), 'fill="#7d9a86"')) + G(at(x, y, z * 1.25, a + 42), P(leaf(58, 15), 'fill="#a9bba0"'))).join("") + bunga(30, 34, 2.7, "#d9777a", "#c25c63") + bunga(112, 26, 1.9, "#f0b8a9", "#dd948d") + bunga(28, 118, 1.7, "#f3cdbf", "#e7b3a4") + bunga(176, 14, 1.25, "#d9777a", "#c25c63") + [[92, 92], [150, 70], [66, 158], [214, 46]].map(([x, y]) => C(x, y, 6, 'fill="#c9963f"')).join(""))).join("");
+      return [langit, bukit, rumpun(-1) + rumpun(1), sapu + jambang];
+    },
+    seni(H) {
+      const g = MI.tari.pentas(H), [a, b, c] = this.pentas(H), id = "t21z";
+      const bulan = `<defs>${rgrad(id, [[0.6, "#ffe9b8", 0.5], [0.75, "#d6d6b4", 0.2], [1, "#a0c8be", 0]], `gradientUnits="userSpaceOnUse" cx="${g.bx}" cy="${f(g.by)}" r="${f(g.br * 1.55)}"`)}${[0, 1].map((i) => rgrad(id + i, [[0, i ? "#d6b070" : "#c4ba92", 0.5], [0.7, i ? "#d6b070" : "#c4ba92", 0.28], [1, "#d6b070", 0]], "")).join("")}<clipPath id="${id}c">${C(g.bx, g.by, g.br)}</clipPath></defs>` + C(g.bx, g.by, g.br * 1.55, `fill="url(#${id})"`) + C(g.bx, g.by, g.br, 'fill="#f8edd4"') + `<g clip-path="url(#${id}c)" opacity=".62">${MI.tari.KAWAH.map(([u, v, q], i) => C(g.bx + u * g.br, g.by + v * g.br, q * g.br, `fill="url(#${id}${i % 2})"`)).join("")}</g>`;
+      return [a + bulan, b, MI.tari.kaku(H) + c];
+    },
+    teks(H, d, t) {
+      const g = MI.tari.pentas(H), atas = g.by - g.br, s = Math.min(1.16, atas / 400), y = Math.max(34, (atas - 372 * s) * 0.62), k = "#f8edd4", e = "#efcf94";
+      const nama = `${d.a} & ${d.b}`.length > 19 /* nama panjang: dua baris supaya kekal besar */
+        ? [T(d.a, 500, y + 142 * s, 104 * s, "Pinyon Script", k, { w: 880, n: 1 }), T("& " + d.b, 500, y + 226 * s, 104 * s, "Pinyon Script", k, { w: 880, n: 1 })]
+        : [T(`${d.a} & ${d.b}`, 500, y + 192 * s, 148 * s, "Pinyon Script", k, { w: 880, n: 1 })];
+      return [
+        T("Walimatulurus", 500, y + 48 * s, 38 * s, "Cormorant Garamond", e, { wt: 500, ls: 7 }),
+        ...nama,
+        T(t.panjang, 500, y + 284 * s, 42 * s, "Cormorant Garamond", k, { wt: 700, ls: 1 }),
+        T(d.tempat, 500, y + 336 * s, 37 * s, "Cormorant Garamond", e, { wt: 500 }),
+      ];
+    },
+  };
+
+  const senarai = [T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21];
   window.MI = Object.assign(window.MI || {}, { W, designs: senarai, design: (id) => senarai.find((d) => d.id === id), svg: { petal, leaf, star, ring, at, G, P, C, R, L, rng, melati } });
 })();

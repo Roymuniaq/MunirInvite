@@ -13,13 +13,14 @@ sebagai sambungan belakang untuk:
 - `index.html`, `styles.css`, `kedai.css` — laman utama
 - `script.js` — borang tempahan kad digital (Apps Script)
 - **`tetapan.js` — harga dan nombor WhatsApp. Ubah di sini dahulu.**
-- `kedai.js`, `troli.js` — koleksi 20 design, video, lagu dan troli (pesanan ke
+- `kedai.js`, `troli.js` — koleksi 21 design, video, lagu dan troli (pesanan ke
   WhatsApp). Pautan demo T01–T05 ada di bahagian `koleksi` dalam `kedai.js`.
-- `aset/T01.jpg` … `T20.jpg` — gambar kad 400 × 640 dalam koleksi
-- `kad/` — kad digital T06–T20 (`kad/?d=T06` untuk demo)
+- `aset/T01.jpg` … `T21.jpg` — gambar kad 400 × 640 dalam koleksi
+- `kad/` — kad digital T06–T21 (`kad/?d=T06` untuk demo)
 - `cetak.html` — pelanggan isi butiran, lihat kad, pilih PDF atau cetak & pos
 - `studio.html` — alat pemilik untuk siapkan kad, PDF dan video (tidak dipautkan)
-- `enjin/` — 15 design, lukisan PDF dan 10 template video
+- `enjin/` — 16 design, lukisan PDF dan 11 template video;
+  `tari.js` + `tari-data.js` melukis pasangan menari untuk T21 dan V11
 - `video/` — contoh video bertanda air
 - `muzik/katalog.js`, `muzik/preview/` — senarai lagu dan preview 30 saat
 - `pelanggan/` — fail kad pelanggan untuk pautan pendek
@@ -161,7 +162,7 @@ Jika repository bernama `kadkahwinonline`, alamatnya dijangka:
 
 ## G. Ujian wajib
 
-1. Pilih pakej, rekaan (cuba satu daripada T06–T20) dan warna.
+1. Pilih pakej, rekaan (cuba satu daripada T06–T21) dan warna.
 2. Isi nama serta nombor WhatsApp.
 3. Pilih bukti bayaran JPG, PNG atau PDF yang lebih kecil daripada 5MB.
 4. Tekan `Hantar bukti & jana resit`.
