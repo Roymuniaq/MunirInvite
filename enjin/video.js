@@ -1,4 +1,4 @@
-/* Munir Invite — 10 template video jemputan (9:16, 15 saat).
+/* Munir Invite — 11 template video jemputan (9:16, 15 saat).
    Setiap bingkai dilukis terus daripada masa t, jadi template sama boleh
    dipratonton, dirakam dalam pelayar, atau dirender ke MP4. */
 (function () {
@@ -34,6 +34,7 @@
       gerak: (i, t) => (i === 0 ? { s: 1.02 + t * 0.008, py: 0.34 } : i === 1 ? { r: -0.5 * Math.pow(1 - had(t / 5), 2) + t * 0.012, s: 0.8 + 0.2 * ease((t - 0.3) / 2.2), a: had((t - 0.3) / 1.2), py: 0.34 } : { a: had((t - 1.5) / 1) }) },
     { id: "V10", nama: "Batik Mekar", design: "T07", gaya: "Bunga batik berkembang di bucu", masuk: "bulat", teks: "zum", muzik: "terkini-lembayung",
       gerak: (i, t) => { if (!i) return { s: 1.03 }; const k = lantun((t - 1.1 - i * 0.3) / 1.6); return { s: 0.25 + 0.75 * k, r: (1 - k) * (i === 1 ? -0.7 : -0.7) + Math.sin(t * 0.8 + i) * 0.008, a: had((t - 1.1 - i * 0.3) / 0.4), px: i === 1 ? 0 : 1, py: i === 1 ? 0 : 1 }; } },
+    { id: "V11", nama: "Tarian Kita", design: "T21", gaya: "Pengantin menari, bulan jadi jemputan", masuk: "pudar", muzik: "terkini-tarian-kita", tari: 1, eksklusif: 1 },
   ];
   MI.videos = T;
   MI.video = (id) => T.find((v) => v.id === id);
@@ -41,6 +42,15 @@
   MI.videoSedia = async (v, data, px = 1080) => {
     const ds = MI.design(v.design);
     await MI.muatFon(ds);
+    if (v.tari) { /* adegan tarian: teks butiran di atas, pasangan terus menari di bawah */
+      const t = MI.tarikh(data.tarikh), w = ds.warna, B = (s, y, z, o = {}) => ({ s: String(s || ""), x: 500, y, z, font: ds.fon.badan, c: w.tintaKertas, a: "middle", wt: 500, w: 780, ...o });
+      const butir = [
+        B("Simpan tarikh ini", 330, 50), B(`${+t.hari2 || t.hari2} ${t.bulan} ${t.tahun}`, 490, 150, { font: ds.fon.tajuk, wt: 400, c: w.aksenKertas, w: 860 }),
+        B(`${t.namaHari}, ${data.masa}`, 604, 50, { wt: 700 }), B(data.tempat, 742, 66, { wt: 700, c: w.aksenKertas }), B(data.alamat, 806, 42), B("Kehadiran anda amat dinantikan", 930, 46, { st: "italic" }),
+      ].filter((x) => x.s);
+      butir.forEach((x) => (x.zz = MI.padan(x)));
+      return { v, ds, tari: await MI.tari.sedia(ds, H, px), muka: MI.susun(ds, H, data), butir, data };
+    }
     let seni = ds.seni(H);
     if (v.wau) { /* asingkan wau daripada jalur bawah supaya wau boleh terbang */
       const k = seni[2].lastIndexOf('<g transform="translate(0 1782)');
@@ -117,9 +127,25 @@
   };
   const mulaTeks = { langsir: 2.1, pudar: 2, bulat: 1.9, angkat: 2.2, ombak: 1.9, filem: 3.2, kapal: 2.9 };
 
+  /* V11: tarian bermula 0.82 s supaya ayunan jatuh pada ketukan lagu (96 BPM) */
+  const tarian = (c, st, t, contoh, s) => {
+    const p = had((t - 8.6) / 2.1), td = Math.max(0, t - 0.82);
+    c.setTransform(s, 0, 0, s, 0, 0); c.globalAlpha = 1;
+    MI.tari.adegan(c, st.tari, td, p, { y: 1668, s: 0.93 });
+    MI.zarah(c, W, H, t, st.ds.zarah, st.ds.warnaZarah, 18);
+    const m = 1 - had((p - 0.02) / 0.24);
+    if (m > 0) { c.save(); c.globalAlpha = m; c.translate(0, -(1 - m) * 90); teks(c, st.muka, t - 2.5, "naik"); c.restore(); }
+    teks(c, st.butir, t - 10, "naik");
+    const g = 1 - lembut(t / 1.1); if (g > 0) { c.globalAlpha = g; c.fillStyle = st.ds.warna.gelap; c.fillRect(0, 0, W, H); }
+    c.setTransform(s, 0, 0, s, 0, 0); c.globalAlpha = 1;
+    if (contoh) tandaContoh(c);
+  };
+  const tandaContoh = (c) => { c.save(); c.globalAlpha = 0.9; c.fillStyle = "rgba(20,20,20,.72)"; c.fillRect(0, H - 62, W, 62); c.restore(); MI.teksKanvas(c, { s: "CONTOH · MUNIR INVITE", x: 500, y: H - 20, z: 28, zz: 28, ls: 5, font: "Jost", wt: 500, c: "#fff", a: "middle" }); };
+
   /* Lukis satu bingkai pada masa t (saat) ke kanvas bersaiz apa-apa (9:16). */
   MI.videoLukis = (c, st, t, contoh = false) => {
     const { v, ds } = st, s = c.canvas.width / W;
+    if (st.tari) return tarian(c, st, t, contoh, s);
     c.setTransform(s, 0, 0, s, 0, 0); c.globalAlpha = 1;
     c.fillStyle = ds.warna.latar; c.fillRect(0, 0, W, H);
     const T2 = 9; /* mula babak butiran */
@@ -154,6 +180,6 @@
       c.restore();
     }
     c.setTransform(s, 0, 0, s, 0, 0); c.globalAlpha = 1;
-    if (contoh) { c.save(); c.globalAlpha = 0.9; c.fillStyle = "rgba(20,20,20,.72)"; c.fillRect(0, H - 62, W, 62); c.restore(); MI.teksKanvas(c, { s: "CONTOH · MUNIR INVITE", x: 500, y: H - 20, z: 28, zz: 28, ls: 5, font: "Jost", wt: 500, c: "#fff", a: "middle" }); }
+    if (contoh) tandaContoh(c);
   };
 })();

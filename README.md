@@ -13,11 +13,14 @@ sebagai sambungan belakang untuk:
 - `index.html`, `styles.css`, `kedai.css` — laman utama
 - `script.js` — borang tempahan kad digital (Apps Script)
 - **`tetapan.js` — harga dan nombor WhatsApp. Ubah di sini dahulu.**
-- `kedai.js`, `troli.js` — koleksi, video, lagu dan troli (pesanan ke WhatsApp)
-- `kad/` — kad digital T06–T20 (`kad/?d=T06` untuk demo)
+- `kedai.js`, `troli.js` — koleksi 21 design, video, lagu dan troli (pesanan ke
+  WhatsApp). Pautan demo T01–T05 ada di bahagian `koleksi` dalam `kedai.js`.
+- `aset/T01.jpg` … `T21.jpg` — gambar kad 400 × 640 dalam koleksi
+- `kad/` — kad digital T06–T21 (`kad/?d=T06` untuk demo)
 - `cetak.html` — pelanggan isi butiran, lihat kad, pilih PDF atau cetak & pos
 - `studio.html` — alat pemilik untuk siapkan kad, PDF dan video (tidak dipautkan)
-- `enjin/` — 15 design, lukisan PDF dan 10 template video
+- `enjin/` — 16 design, lukisan PDF dan 11 template video;
+  `tari.js` + `tari-data.js` melukis pasangan menari untuk T21 dan V11
 - `video/` — contoh video bertanda air
 - `muzik/katalog.js`, `muzik/preview/` — senarai lagu dan preview 30 saat
 - `pelanggan/` — fail kad pelanggan untuk pautan pendek
@@ -28,6 +31,16 @@ Nota: `apps-script/Code.gs` disebut di bawah tetapi tiada dalam repo ini. Kod
 yang sedang berjalan hanya ada dalam editor Apps Script anda.
 
 ## Kerja harian
+
+### Tukar harga
+
+1. Ubah angka dalam `tetapan.js`. Laman, borang dan troli ikut harga itu.
+2. Untuk pakej kad digital dan tambahan, ubah juga harga dalam `Code.gs` di
+   editor Apps Script, kemudian `Deploy > New version`. Kalau tidak, resit di
+   laman betul tetapi jumlah dalam Google Sheet masih harga lama.
+3. Harga design eksklusif ada dalam `eksklusif`: `kad` ditambah atas harga
+   pakej, `video` ialah harga penuh. `Code.gs` belum kenal tambahan ini, jadi
+   jumlah pesanan T21 dalam Google Sheet kurang sebanyak `eksklusif.kad`.
 
 ### Bila pesanan masuk
 
@@ -152,7 +165,7 @@ Jika repository bernama `kadkahwinonline`, alamatnya dijangka:
 
 ## G. Ujian wajib
 
-1. Pilih pakej, rekaan (cuba satu daripada T06–T20) dan warna.
+1. Pilih pakej, rekaan (cuba satu daripada T06–T21) dan warna.
 2. Isi nama serta nombor WhatsApp.
 3. Pilih bukti bayaran JPG, PNG atau PDF yang lebih kecil daripada 5MB.
 4. Tekan `Hantar bukti & jana resit`.

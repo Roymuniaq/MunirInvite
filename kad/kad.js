@@ -35,7 +35,7 @@
   const sv = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ikon[k]}</svg>`;
   const lagu = penuh ? data.muzik || ds.muzik : "";
 
-  kad.className = `belum belum-bar s-${ds.susun}${["Great Vibes", "Parisienne", "Sacramento"].includes(ds.fon.tajuk) ? " skrip" : ""}`;
+  kad.className = `belum belum-bar s-${ds.susun}${["Great Vibes", "Parisienne", "Sacramento", "Pinyon Script"].includes(ds.fon.tajuk) ? " skrip" : ""}`;
   if (contoh) kad.classList.add("ada-demo");
   kad.innerHTML = `
     ${contoh ? `<div class="demo"><span>Contoh ${ds.id} · ${e(ds.nama)}</span><a href="../index.html?rekaan=${ds.id}#order">Tempah design ini</a></div>` : ""}
@@ -48,7 +48,7 @@
         <button class="buka-btn" type="button">Buka jemputan</button>
       </div>
     </div>
-    <header class="muka" id="muka" role="img" aria-label="${e(`${data.a} & ${data.b}, ${t.panjang}, ${data.tempat}`)}"></header>
+    ${ds.tari ? '<div class="pentas" id="pentas">' : ""}<header class="muka" id="muka" role="img" aria-label="${e(`${data.a} & ${data.b}, ${t.panjang}, ${data.tempat}`)}"></header>${ds.tari ? "</div>" : ""}
     <div class="isi">
       <section>
         <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>${hias}
@@ -71,7 +71,7 @@
           <label>Ucapan (pilihan)<textarea name="ucap" rows="3"></textarea></label>
           <button class="btn penuh" type="submit">Hantar melalui WhatsApp</button></form></section>
       ${hub.length ? `<section><h2>Hubungi</h2>${hub.map(([n, p]) => `<div class="orang"><strong>${e(n)}</strong>${p ? `<span class="pautan" style="margin-top:4px"><a class="btn" href="tel:${e(p.replace(/[^\d+]/g, ""))}">Telefon</a><a class="btn" href="https://wa.me/${fon(p)}" target="_blank" rel="noreferrer">WhatsApp</a></span>` : ""}</div>`).join("")}</section>` : ""}
-      <p class="kaki">Kehadiran dan doa restu anda amat kami hargai.<br><a href="../index.html">Kad oleh Munir Invite</a></p>
+      ${ds.tari ? '<canvas class="tari-akhir" width="720" height="640" aria-hidden="true"></canvas>' : ""}<p class="kaki">Kehadiran dan doa restu anda amat kami hargai.<br><a href="../index.html">Kad oleh Munir Invite</a></p>
     </div>
     <nav class="bar" aria-label="Pintasan">
       ${lagu ? `<button type="button" id="b-muzik" aria-pressed="false">${sv("muzik")}<span class="off">Main lagu</span><span class="on">Henti lagu</span></button>` : ""}
@@ -86,10 +86,24 @@
 
   /* muka depan */
   const muka = $("#muka"); let H = 0, kv, cx;
+  /* T21: satu kanvas untuk semua; skrol menggerakkan peralihan malam → kertas */
+  const tenang = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let tariMula = performance.now(), pentas = null, mukaTeks, awal, petunjuk;
+  const lukisTari = async (h) => {
+    const v = `viewBox="0 0 1000 ${h}" preserveAspectRatio="xMidYMid slice"`;
+    muka.innerHTML = `<canvas aria-hidden="true"></canvas><svg class="lapis teks-tari" ${v} aria-hidden="true">${MI.teksSVG(MI.susun(ds, h, data))}</svg>
+      <div class="awal" aria-hidden="true"><p>Simpan tarikh ini</p><strong style="--n:${`${+t.hari2} ${t.bulan} ${t.tahun}`.length}">${e(`${+t.hari2 || t.hari2} ${t.bulan} ${t.tahun}`)}</strong><p>${e(t.namaHari)}<br>${e(data.masa)}</p><b>${e(data.tempat)}</b></div>
+      <p class="petunjuk" aria-hidden="true">Skrol untuk butiran<svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></p>`;
+    kv = $("canvas", muka); mukaTeks = $(".teks-tari", muka); awal = $(".awal", muka); petunjuk = $(".petunjuk", muka);
+    const px = Math.min(1080, Math.round(muka.clientWidth * Math.min(2, devicePixelRatio || 1)));
+    kv.width = px; kv.height = Math.round((px * muka.clientHeight) / muka.clientWidth); cx = kv.getContext("2d");
+    pentas = await MI.tari.sedia(ds, h, px);
+  };
   const lukis = () => {
     const h = Math.max(1400, Math.min(2300, Math.round((1000 * muka.clientHeight) / muka.clientWidth)));
     if (Math.abs(h - H) < 30) return; /* bar alamat telefon turun naik: abaikan */
     H = h;
+    if (ds.tari) return lukisTari(h).catch(() => maklum("Animasi gagal dimuatkan. Cuba muat semula halaman."));
     const v = `viewBox="0 0 1000 ${H}" preserveAspectRatio="xMidYMid slice"`;
     muka.innerHTML = ds.seni(H).map((l, i) => `<svg class="lapis l${i}" ${v} aria-hidden="true">${l}</svg>`).join("") + `<canvas aria-hidden="true"></canvas><svg class="lapis" ${v} aria-hidden="true">${MI.teksSVG(MI.susun(ds, H, data))}</svg>`;
     kv = $("canvas", muka); const p = Math.min(2, devicePixelRatio || 1);
@@ -100,7 +114,37 @@
   /* zarah hanya bergerak bila muka depan kelihatan */
   let nampak = true; const mula = performance.now();
   new IntersectionObserver(([x]) => (nampak = x.isIntersecting)).observe(muka);
-  if (ds.zarah && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+  if (ds.tari) {
+    const ruang = $("#pentas"), kecil = $(".tari-akhir"), kc = kecil.getContext("2d"); let akhirNampak = false, lalu = 0, lambat = 0;
+    new IntersectionObserver(([x]) => (akhirNampak = x.isIntersecting)).observe(kecil);
+    const had = (x) => Math.max(0, Math.min(1, x));
+    (function gelung(n) {
+      requestAnimationFrame(gelung);
+      if (document.hidden || n - lalu < 30 || !pentas) return;
+      /* telefon perlahan: kecilkan kanvas supaya tarian kekal lancar */
+      const jeda = n - lalu; lalu = n; lambat = jeda > 58 && jeda < 500 ? lambat + 1 : Math.max(0, lambat - 0.5);
+      if (lambat > 9 && kv.width > 420) { kv.width = Math.round(kv.width * 0.72); kv.height = Math.round((kv.width * muka.clientHeight) / muka.clientWidth); lambat = 0; }
+      const tt = tenang ? 6 : Math.max(0, (n - tariMula) / 1000 - 0.82);
+      if (nampak) {
+        const p = had((Math.min(0, innerHeight - 62 - muka.offsetHeight) - ruang.getBoundingClientRect().top) / Math.max(1, ruang.offsetHeight - muka.offsetHeight)), s = Math.max(kv.width / 1000, kv.height / H);
+        cx.setTransform(s, 0, 0, s, (kv.width - 1000 * s) / 2, (kv.height - H * s) / 2);
+        MI.tari.adegan(cx, pentas, tt, p, { y: H * 0.955, s: Math.min(1, (H * 0.41) / 680) });
+        if (!tenang) MI.zarah(cx, 1000, H, (n - mula) / 1000, ds.zarah, ds.warnaZarah, 15);
+        mukaTeks.style.opacity = 1 - had(p / 0.26); mukaTeks.style.transform = `translateY(${-p * 26}%)`;
+        const k = had((p - 0.62) / 0.26); awal.style.opacity = k; awal.style.transform = `translateY(${(1 - k) * 34}px)`; petunjuk.style.opacity = 1 - had(p / 0.12);
+      }
+      if (akhirNampak) {
+        kc.setTransform(1, 0, 0, 1, 0, 0); kc.clearRect(0, 0, 720, 640);
+        const g = kc.createRadialGradient(360, 320, 200, 360, 320, 318); g.addColorStop(0, "#1f555a"); g.addColorStop(1, "#0f3036"); kc.fillStyle = g; kc.beginPath(); kc.arc(360, 320, 310, 0, 7); kc.fill();
+        kc.save(); kc.clip(); kc.fillStyle = MI.tari.KERTAS; kc.beginPath(); kc.arc(360, 300, 222, 0, 7); kc.fill(); kc.fillStyle = "#123a3e"; kc.beginPath(); kc.ellipse(360, 640, 420, 110, 0, 0, 7); kc.fill();
+        kc.translate(360, 566); kc.scale(0.7, 0.7); MI.tari.kanvas(kc, MI.tari.rupa(Math.floor((tenang ? 6 : 5.2 + (n - mula) / 1000) * 15) / 15)); kc.restore();
+      }
+    })(mula);
+    /* setiap bahagian muncul perlahan bila sampai */
+    const bhg = kad.querySelectorAll(".isi section, .tari-akhir");
+    bhg.forEach((x) => { const h2 = $("h2", x); if (h2) h2.insertAdjacentHTML("beforebegin", hias); });
+    if (!tenang) { const io = new IntersectionObserver((xs) => xs.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("nampak"); io.unobserve(x.target); } }), { rootMargin: "0px 0px -14% 0px" }); bhg.forEach((x) => { x.classList.add("muncul"); io.observe(x); }); }
+  } else if (ds.zarah && !matchMedia("(prefers-reduced-motion: reduce)").matches)
     (function gelung(n) { if (nampak && !document.hidden) { const s = kv.width / 1000; cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, kv.width, kv.height); cx.scale(s, s); MI.zarah(cx, 1000, kv.height / s, (n - mula) / 1000, ds.zarah, ds.warnaZarah, 16); } requestAnimationFrame(gelung); })(mula);
 
   /* muzik */
@@ -117,7 +161,7 @@
   const buka = () => {
     if (g.classList.contains("buka")) return;
     g.classList.add("buka"); kad.classList.remove("belum", "belum-bar"); document.body.classList.remove("kunci");
-    audio?.play().catch(() => {});
+    audio?.play().catch(() => {}); tariMula = performance.now();
     setTimeout(() => g.remove(), 1900);
   };
   g.querySelectorAll("button").forEach((b) => (b.onclick = buka));

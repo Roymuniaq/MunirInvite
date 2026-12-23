@@ -1,7 +1,8 @@
+// Harga pakej diambil daripada tetapan.js.
 const packageDetails = {
-  Asas: { title: "Template Asas", price: 39 },
-  Lengkap: { title: "Template Lengkap", price: 69 },
-  Custom: { title: "Rekaan Custom", price: 149 },
+  Asas: { title: "Template Asas", price: window.TETAPAN.harga.kad.Asas },
+  Lengkap: { title: "Template Lengkap", price: window.TETAPAN.harga.kad.Lengkap },
+  Custom: { title: "Rekaan Custom", price: window.TETAPAN.harga.kad.Custom },
 };
 
 // Selepas Apps Script diterbitkan sebagai Web App, tampal URL yang berakhir
@@ -49,10 +50,19 @@ function formatMoney(value) {
   return `RM${Number(value || 0).toFixed(2)}`;
 }
 
+/* Tambahan harga bila design yang dipilih bertanda eksklusif (T21) */
+function getExclusiveFee() {
+  const design = window.MI.designs.find((d) =>
+    orderState.design.startsWith(`${d.id} `),
+  );
+  return design?.eksklusif ? window.TETAPAN.harga.eksklusif.kad || 0 : 0;
+}
+
 function getTotal() {
   const basePrice = packageDetails[orderState.packageId]?.price || 0;
   return (
     basePrice +
+    getExclusiveFee() +
     orderState.addons.reduce((sum, addon) => sum + addon.price, 0)
   );
 }
@@ -150,7 +160,11 @@ function updateSummary() {
 
   document.querySelectorAll(".summary-addon-row").forEach((row) => row.remove());
   const summaryList = document.querySelector("#summary-list");
-  orderState.addons.forEach((addon) => {
+  const fee = getExclusiveFee();
+  [
+    ...(fee ? [{ name: "Design eksklusif", price: fee }] : []),
+    ...orderState.addons,
+  ].forEach((addon) => {
     const row = document.createElement("div");
     row.className = "summary-addon-row";
     const label = document.createElement("dt");
@@ -261,7 +275,9 @@ function getOrderSummary() {
     `Nama: ${customerName.value.trim() || "—"}`,
     `Telefon: ${customerPhone.value.trim() || "—"}`,
     `Pakej: ${selectedPackage?.title || "—"}`,
-    `Rekaan: ${orderState.design || "—"}`,
+    `Rekaan: ${orderState.design || "—"}${
+      getExclusiveFee() ? ` (eksklusif +${formatMoney(getExclusiveFee())})` : ""
+    }`,
     `Warna: ${orderState.color || "—"}`,
     `Tambahan: ${
       orderState.addons.length
@@ -405,8 +421,10 @@ function displaySavedReceipt(result) {
       : "Tiada";
   document.querySelector("#receipt-proof").textContent =
     result.savedFileName || orderState.proof.name;
+  // Guna jumlah yang pelanggan nampak dan bayar. result.total dikira daripada
+  // senarai harga dalam Apps Script, yang mungkin belum dikemas kini.
   document.querySelector("#receipt-total-new").textContent = formatMoney(
-    result.total,
+    getTotal(),
   );
 
   automaticReceipt.hidden = false;

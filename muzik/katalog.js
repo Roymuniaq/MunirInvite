@@ -27,6 +27,7 @@ window.KATALOG_LAGU = [
     lagu: [
       { fail: "terkini-lembayung", tajuk: "Lembayung", gaya: "Balada piano", masa: "1:27", hak: "Gubahan asli Munir Invite" },
       { fail: "terkini-janji-kita", tajuk: "Janji Kita", gaya: "Gitar akustik", masa: "1:05", hak: "Gubahan asli Munir Invite" },
+      { fail: "terkini-tarian-kita", tajuk: "Tarian Kita", gaya: "Piano, gitar & tali, romantik", masa: "1:31", hak: "Gubahan asli Munir Invite" },
     ],
   },
   {

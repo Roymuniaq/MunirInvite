@@ -1,4 +1,4 @@
-/* Render contoh MP4 + poster untuk 10 template video.
+/* Render contoh MP4 + poster untuk 11 template video.
    Guna: node alat/render-video.js FOLDER_LAGU_PENUH [V01 V02 …]
    Perlu playwright (chromium) dan ffmpeg. */
 const { chromium } = require("playwright"), { spawn } = require("child_process"), http = require("http"), fs = require("fs"), path = require("path");
@@ -8,7 +8,7 @@ const FPS = 30, LEBAR = 720, TINGGI = 1280;
 (async () => {
   const srv = http.createServer((q, r) => {
     const p = decodeURIComponent(q.url.split("?")[0]);
-    if (p === "/_v.html") { r.writeHead(200, { "content-type": "text/html" }); return r.end('<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/enjin/fon.css"><canvas id="c"></canvas>' + ["designs", "lukis", "zarah", "video"].map((x) => `<script src="/enjin/${x}.js"></script>`).join("")); }
+    if (p === "/_v.html") { r.writeHead(200, { "content-type": "text/html" }); return r.end('<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/enjin/fon.css"><canvas id="c"></canvas>' + ["tari-data", "tari", "designs", "lukis", "zarah", "video"].map((x) => `<script src="/enjin/${x}.js"></script>`).join("")); }
     fs.readFile(path.join(AKAR, path.normalize(p)), (e, b) => { r.writeHead(e ? 404 : 200, { "content-type": JENIS[path.extname(p)] || "application/octet-stream" }); r.end(b); });
   });
   await new Promise((k) => srv.listen(0, "127.0.0.1", k));
@@ -26,7 +26,7 @@ const FPS = 30, LEBAR = 720, TINGGI = 1280;
     const j = await p.evaluate(() => { MI.videoLukis(X, S, 7, false); return X.canvas.toDataURL("image/jpeg", 0.8).slice(23); });
     fs.writeFileSync(path.join(AKAR, "video", `${id}.jpg`), Buffer.from(j, "base64")); await p.close(); console.log(id, (fs.statSync(mp4).size / 1e6).toFixed(2) + "MB");
   };
-  const q = pilih.length ? [...pilih] : ["V01", "V02", "V03", "V04", "V05", "V06", "V07", "V08", "V09", "V10"];
+  const q = pilih.length ? [...pilih] : ["V01", "V02", "V03", "V04", "V05", "V06", "V07", "V08", "V09", "V10", "V11"];
   await Promise.all([0, 1, 2, 3].map(async () => { while (q.length) await satu(q.shift()); }));
   await b.close(); srv.close();
 })().catch((e) => { console.error(e); process.exit(1); });

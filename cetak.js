@@ -20,7 +20,7 @@
 
   document.querySelectorAll("[data-harga]").forEach((x) => (x.textContent = tulis(H[x.dataset.harga])));
   const b = MI.borang($("#borang"), { design: new URLSearchParams(location.search).get("d") || "T06", ubah: (d) => MI.pratontonCetak(lembar, d, b.pratonton()).catch(() => maklum("Pratonton gagal dilukis. Cuba muat semula halaman.")) });
-  const ku = $("#kuantiti"); ku.innerHTML = Object.keys(H.cetak).map((k) => `<option value="${k}">${k} keping</option>`).join("");
+  const ku = $("#kuantiti"); ku.innerHTML = Object.keys(H.cetak).map((k) => `<option value="${k}">${k} keping${H.cetak[k] == null ? "" : ` · ${RM(H.cetak[k])}`}</option>`).join("");
   const kemas = () => ($("#harga-cetak").textContent = tulis(H.cetak[ku.value])); ku.onchange = kemas; kemas();
   const beli = (x) => { if (!b.sah()) return maklum("Lengkapkan nama, tarikh dan tempat majlis dahulu."); const d = b.baca(); tambah({ ...x, nama: `${x.nama} ${b.design().nama}`, butir: `${d.a} & ${d.b}${x.butir ? `, ${x.butir}` : ""}`, kod: MI.kod(d) }); };
   $("#beli-pdf").onclick = () => beli({ id: "pdf", nama: "PDF kad", harga: H.pdf });
