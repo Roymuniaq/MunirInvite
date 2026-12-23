@@ -1,21 +1,76 @@
-/* ============================================================
-   KATALOG LAGU — cara mudah tambah lagu: buka lagu-saya.html
-   fail : nama fail preview 30 saat dalam muzik/preview/ (tanpa .mp3)
-   hak  : bukti anda boleh jual lagu itu (gubahan sendiri, domain awam,
-          atau nombor lesen / surat kebenaran). Lagu tanpa "hak" tidak
-          akan dipaparkan.
-   Fail lagu PENUH jangan disimpan dalam repo ini — repo awam, sesiapa
-   pun boleh ambil. Simpan dalam Google Drive, hantar pautan selepas bayar.
-   ============================================================ */
+/* Senarai lagu kedai. Dijana oleh lagu-saya.html — buka halaman itu untuk ubah.
+   Lagu tanpa "hak" tidak dipaparkan. Fail lagu PENUH jangan disimpan dalam repo
+   ini kerana sesiapa pun boleh ambil; muzik/preview/ hanya untuk 30 saat. */
 
-/* Satu lagu untuk semua kad online dan video. Isi nama fail preview,
-   atau "" supaya setiap design guna lagu asalnya sendiri. */
-window.LAGU_UTAMA = "terkini-tarian-kita";
+/* Satu lagu untuk semua kad online dan video. "" = setiap design guna lagu asalnya. */
+window.LAGU_UTAMA = "campur-afieq-shazwan-kepak-kepuk-official-music-video";
 
 window.KATALOG_LAGU = [
   {
     id: "campur", nama: "Lagu Campur", ket: "Rentak ceria dan perlahan untuk sepanjang majlis.",
     lagu: [
+      { fail: "campur-ada-titik-titik-di-ujung-doa", tajuk: "Ada titik titik di ujung doa", gaya: "", masa: "5:05", hak: "dfgh" },
+      { fail: "campur-afieq-shazwan-kepak-kepuk-official-music-video", tajuk: "Afieq Shazwan Kepak Kepuk Official Music Video", gaya: "", masa: "4:04", hak: "fdg" },
+      { fail: "campur-aizat-amdan-sampai-ke-hari-tua-official-music-video", tajuk: "Aizat Amdan Sampai Ke Hari Tua Official Music Video", gaya: "", masa: "3:55", hak: "dfg" },
+      { fail: "campur-alif-satar-cukup-indah-music-video", tajuk: "Alif Satar Cukup Indah Music Video", gaya: "", masa: "3:12", hak: "dfg" },
+      { fail: "campur-amir-ahnaf-gadis-melayu-terakhir-official-lyric-video", tajuk: "Amir Ahnaf Gadis Melayu Terakhir Official Lyric Video", gaya: "", masa: "3:42", hak: "dfg" },
+      { fail: "campur-andmesh-anugerah-terindah-official-music-video", tajuk: "ANDMESH ANUGERAH TERINDAH OFFICIAL MUSIC VIDEO", gaya: "", masa: "5:03", hak: "dfg" },
+      { fail: "campur-andmesh-kamaleng-cinta-luar-biasa-lyrics", tajuk: "Andmesh Kamaleng Cinta Luar Biasa lyrics", gaya: "", masa: "4:16", hak: "dfg" },
+      { fail: "campur-anuar-zain-sedetik-lebih-video-lirik", tajuk: "Anuar Zain Sedetik Lebih Video Lirik", gaya: "", masa: "4:40", hak: "dfg" },
+      { fail: "campur-arul-rasheed-feat-ezany-cinta-tak-mati-official-music-video", tajuk: "Arul Rasheed feat.Ezany Cinta Tak Mati Official Music Video", gaya: "", masa: "3:49", hak: "dfg" },
+      { fail: "campur-arvian-dwi-satu-shaf-di-belakangku-lyric-video-not-official", tajuk: "ARVIAN DWI SATU SHAF DI BELAKANGKU LYRIC VIDEO NOT OFFICIAL", gaya: "", masa: "6:00", hak: "dfg" },
+      { fail: "campur-batas-senja-menceritakanmu-official-lirik-video", tajuk: "BATAS SENJA Menceritakanmu OFFICIAL LIRIK VIDEO", gaya: "", masa: "4:06", hak: "dfg" },
+      { fail: "campur-batas-senja-nanti-kita-seperti-ini-official-music-video", tajuk: "BATAS SENJA Nanti Kita Seperti Ini OFFICIAL MUSIC VIDEO", gaya: "", masa: "4:00", hak: "fg" },
+      { fail: "campur-budi-doremi-melukis-senja-painting-the-evening-sky-official-", tajuk: "Budi Doremi Melukis Senja Painting The Evening Sky Official Video", gaya: "", masa: "4:37", hak: "dfg" },
+      { fail: "campur-bukti-virgoun-lirik-lagu", tajuk: "Bukti Virgoun Lirik Lagu", gaya: "", masa: "4:45", hak: "dfg" },
+      { fail: "campur-cinta-terakhir-ari-lasso-lirik-lagu", tajuk: "Cinta Terakhir Ari Lasso LIRIK LAGU", gaya: "", masa: "3:53", hak: "dfg" },
+      { fail: "campur-dato-siti-nurhaliza-faizal-tahir-dirgahayu-official-lyric-vi", tajuk: "Dato Siti Nurhaliza Faizal Tahir Dirgahayu Official Lyric Video OST Lara Aishah", gaya: "", masa: "3:41", hak: "dfg" },
+      { fail: "campur-dato-sri-siti-nurhaliza-ade-govinda-menamakanmu-cinta-offici", tajuk: "Dato Sri Siti Nurhaliza Ade Govinda Menamakanmu Cinta Official Lyric Video", gaya: "", masa: "4:28", hak: "dfg" },
+      { fail: "campur-dato-sri-siti-nurhaliza-kisah-ku-inginkan-feat-judika-offici", tajuk: "Dato Sri Siti Nurhaliza Kisah Ku Inginkan feat. Judika Official Lyric Video ft.Judika", gaya: "", masa: "4:29", hak: "dfg" },
+      { fail: "campur-doa-sang-anak-reedzwann-lirik-video", tajuk: "Doa Sang Anak Reedzwann Lirik Video", gaya: "", masa: "4:02", hak: "dfg" },
+      { fail: "campur-faizal-tahir-sayang-official-music-video", tajuk: "Faizal Tahir Sayang Official Music Video", gaya: "", masa: "4:08", hak: "dfg" },
+      { fail: "campur-ghea-indrawari-1000x-official-visualizer", tajuk: "Ghea Indrawari 1000X Official Visualizer", gaya: "", masa: "4:11", hak: "dfg" },
+      { fail: "campur-ghea-indrawari-terima-kasih-sudah-bertahan-official-music-vi", tajuk: "GHEA INDRAWARI TERIMA KASIH SUDAH BERTAHAN OFFICIAL MUSIC VIDEO", gaya: "", masa: "5:01", hak: "bdfg" },
+      { fail: "campur-haziq-rosebi-palu-official-music-video", tajuk: "Haziq Rosebi PALU Official Music Video", gaya: "", masa: "3:36", hak: "dfg" },
+      { fail: "campur-ippo-hafiz-kekal-bahagia-ost-cinta-si-wedding-planner-offici", tajuk: "IPPO HAFIZ KEKAL BAHAGIA OST Cinta Si Wedding Planner Official HD Music Video", gaya: "", masa: "4:05", hak: "dfg" },
+      { fail: "campur-ippo-hafiz-saat-bahagia-ft-sheryl-shazwanie-video-lirik", tajuk: "Ippo Hafiz Saat Bahagia ft.Sheryl Shazwanie Video Lirik", gaya: "", masa: "4:31", hak: "dfg" },
+      { fail: "campur-jaz-bersamamu-official-lyric-video", tajuk: "Jaz Bersamamu Official Lyric Video", gaya: "", masa: "3:56", hak: "dfg" },
+      { fail: "campur-jaz-boleh-merindu-official-music-video", tajuk: "Jaz Boleh Merindu Official Music Video", gaya: "", masa: "4:40", hak: "dfg" },
+      { fail: "campur-juicy-luicy-lagu-nikah-official-lyric-video", tajuk: "Juicy Luicy Lagu Nikah Official Lyric Video", gaya: "", masa: "3:37", hak: "dfg" },
+      { fail: "campur-kangen-band-ijab-kabul-official-music-video", tajuk: "KANGEN Band Ijab Kabul Official Music Video", gaya: "", masa: "3:54", hak: "dfg" },
+      { fail: "campur-khai-bahar-aina-abdul-nafas-cinta-official-music-video", tajuk: "Khai Bahar Aina Abdul – Nafas Cinta Official Music Video", gaya: "", masa: "3:59", hak: "dfg" },
+      { fail: "campur-kisah-cinta-kita-hafiz-suip-lirik", tajuk: "Kisah Cinta Kita HAFIZ SUIP Lirik", gaya: "", masa: "3:43", hak: "dfg" },
+      { fail: "campur-komang-raim-laode-lyric-official", tajuk: "KOMANG RAIM LAODE LYRIC OFFICIAL", gaya: "", masa: "3:59", hak: "dfgrs" },
+      { fail: "campur-majelis-unic-official-music-video", tajuk: "MAJELIS UNIC OFFICIAL MUSIC VIDEO", gaya: "", masa: "4:14", hak: "dfg" },
+      { fail: "campur-masdo-pujaanku-muzik-video-rasmi-ft-aisyah-aziz", tajuk: "MASDO Pujaanku Muzik Video Rasmi ft.Aisyah Aziz", gaya: "", masa: "4:01", hak: "dfg" },
+      { fail: "campur-nadhif-basalamah-bergema-sampai-selamanya-official-lyric-vid", tajuk: "Nadhif Basalamah bergema sampai selamanya Official Lyric Video", gaya: "", masa: "3:19", hak: "dfg" },
+      { fail: "campur-nadhif-basalamah-kota-ini-tak-sama-tanpamu-official-lyric-vi", tajuk: "Nadhif Basalamah kota ini tak sama tanpamu Official Lyric Video", gaya: "", masa: "4:33", hak: "dfg" },
+      { fail: "campur-nadhif-basalamah-penjaga-hati-official-music-video", tajuk: "nadhif basalamah penjaga hati Official Music Video", gaya: "", masa: "4:58", hak: "dfg" },
+      { fail: "campur-najwa-latif-dua-ft-akwa-arifin-lirik", tajuk: "Najwa Latif Dua ft.Akwa Arifin Lirik", gaya: "", masa: "3:31", hak: "dfg" },
+      { fail: "campur-najwa-latif-tak-kisah-pun-ft-akwa-arifin-lyrics", tajuk: "NAJWA LATIF TAK KISAH PUN FT.AKWA ARIFIN LYRICS", gaya: "", masa: "3:05", hak: "dfg" },
+      { fail: "campur-naki-datanglah-sang-puteri-official-lyric-video", tajuk: "NAKI Datanglah sang puteri Official Lyric Video", gaya: "", masa: "3:54", hak: "dfg" },
+      { fail: "campur-noh-salleh-bila-kau-ada", tajuk: "NOH SALLEH BILA KAU ADA", gaya: "", masa: "3:54", hak: "dfg" },
+      { fail: "campur-nuh-teruntuk-mia-official-lyric-video", tajuk: "Nuh.Teruntuk Mia Official Lyric Video", gaya: "", masa: "3:16", hak: "bdfg" },
+      { fail: "campur-nuha-bahrin-ela-eynak-ke-matamu-official-music-video", tajuk: "Nuha Bahrin Ela Eynak Ke Matamu Official Music Video", gaya: "", masa: "4:05", hak: "dfg" },
+      { fail: "campur-overnight-kita-lewati-berdua-official-lyric-video", tajuk: "Overnight Kita Lewati Berdua Official Lyric Video", gaya: "", masa: "3:58", hak: "dfg" },
+      { fail: "campur-raim-laode-lesung-pipi-video-lirik-official", tajuk: "Raim Laode Lesung Pipi video lirik official", gaya: "", masa: "3:46", hak: "dfg" },
+      { fail: "campur-rasa-takdir", tajuk: "Rasa Takdir", gaya: "", masa: "3:44", hak: "dfg" },
+      { fail: "campur-rizky-febian-ziva-magnolya-terlukis-indah-official-lyric-vid", tajuk: "Rizky Febian Ziva Magnolya Terlukis Indah Official Lyric Video", gaya: "", masa: "3:48", hak: "dfg" },
+      { fail: "campur-sal-priadi-kita-usahakan-rumah-itu-official-lyric-video", tajuk: "Sal Priadi Kita usahakan rumah itu Official Lyric Video", gaya: "", masa: "3:31", hak: "dfg" },
+      { fail: "campur-sarah-suhairi-alfie-zumi-sah-official-music-video", tajuk: "Sarah Suhairi Alfie Zumi SAH Official Music Video", gaya: "", masa: "4:03", hak: "dfg" },
+      { fail: "campur-sarkas-oi-pengantin-official-music-video", tajuk: "Sarkas Oi Pengantin Official Music Video", gaya: "", masa: "4:54", hak: "dfg" },
+      { fail: "campur-soegi-bornean-asmalibrasi-official-music-video", tajuk: "Soegi Bornean Asmalibrasi Official Music Video", gaya: "", masa: "4:15", hak: "dfg" },
+      { fail: "campur-sudi-by-akwa-arifin-ft-najwa-latif-official-music-video", tajuk: "Sudi by Akwa Arifin ft Najwa Latif Official Music Video", gaya: "", masa: "3:04", hak: "dfg" },
+      { fail: "campur-takdir-tercipta-hafiz-suip-ft-adira-lyrics", tajuk: "Takdir Tercipta Hafiz Suip ft Adira Lyrics", gaya: "", masa: "4:21", hak: "dfg" },
+      { fail: "campur-taswim-rozan-perasaanku-karina-official-anthem", tajuk: "Taswim Rozan perasaanku.Karina Official Anthem", gaya: "", masa: "3:39", hak: "dfg" },
+      { fail: "campur-terbayang-bayang-dekwa-official-lyrics-video", tajuk: "Terbayang Bayang Dekwa Official Lyrics Video", gaya: "", masa: "3:16", hak: "dfg" },
+      { fail: "campur-tiara-andini-arsy-widianto-lagu-pernikahan-kita", tajuk: "Tiara Andini Arsy Widianto Lagu Pernikahan Kita", gaya: "", masa: "4:40", hak: "dfbg" },
+      { fail: "campur-tiga-feat-akwa-arifin", tajuk: "Tiga feat.Akwa Arifin", gaya: "", masa: "3:24", hak: "dfg" },
+      { fail: "campur-tujuan-hidupku-bulan-asyraff-official-music-video", tajuk: "Tujuan Hidupku Bulan Asyraff Official Music Video", gaya: "", masa: "5:04", hak: "dfg" },
+      { fail: "campur-virgoun-bukti-a-testament-official-lyric-video", tajuk: "Virgoun Bukti A Testament Official Lyric Video", gaya: "", masa: "5:05", hak: "dfg" },
+      { fail: "campur-wanita-terbaik-official-lyric-video-furqan-fawwaz", tajuk: "Wanita Terbaik Official Lyric Video Furqan Fawwaz", gaya: "", masa: "4:36", hak: "dfg" },
+      { fail: "campur-willy-anggawinata-mimpi-indahku-official-lyric-video", tajuk: "Willy Anggawinata Mimpi Indahku Official Lyric Video", gaya: "", masa: "4:02", hak: "dfg" },
+      { fail: "campur-willy-anggawinata-semanis-kamu-official-lyric-video", tajuk: "Willy Anggawinata Semanis Kamu Official Lyric Video", gaya: "", masa: "3:40", hak: "dfg" },
       { fail: "campur-riang-kenduri", tajuk: "Riang Kenduri", gaya: "Ukulele & marimba, ceria", masa: "1:18", hak: "Gubahan asli Munir Invite" },
       { fail: "campur-malam-berinai", tajuk: "Malam Berinai", gaya: "Seruling & harpa, syahdu", masa: "1:08", hak: "Gubahan asli Munir Invite" },
     ],
